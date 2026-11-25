@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { Folder, Plus, Star } from 'lucide-react'
 
 import { loadBoards, addBoard, updateBoard, removeBoard } from '../store/actions/board.actions'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
@@ -14,7 +12,7 @@ import { BoardEdit } from '../cmps/workspace/BoardEdit'
 import { BoardRemove } from '../cmps/workspace/BoardRemove'
 import { WorkspaceSidebar } from '../cmps/workspace/WorkspaceSidebar'
 
-export function BoardIndex({ theme, onToggleTheme }) {
+export function BoardIndex() {
   const boards = useSelector(storeState => storeState.boardModule.boards)
   const [filterBy, setFilterBy] = useState(boardService.getDefaultFilter())
   const [view, setView] = useState('all')
@@ -120,18 +118,12 @@ export function BoardIndex({ theme, onToggleTheme }) {
 
   return (
     <section className="board-index" ref={workspaceRef}>
-      <WorkspaceSidebar view={view} onSetView={setView} onCreateBoard={onCreateBoard}
-        boardCount={boards.length} starredCount={boards.filter(board => board.isStarred).length}
-        theme={theme} onToggleTheme={onToggleTheme} />
+      <WorkspaceSidebar view={view} onSetView={setView} onCreateBoard={onCreateBoard} />
       <div className="workspace-content">
         <header className="workspace-heading">
-          <div>
-            <p className="workspace-eyebrow">YOUR PROJECTS</p>
-            <h1>Workspace</h1>
-            <p className="workspace-summary">{boards.length} {boards.length === 1 ? 'board' : 'boards'}<span aria-hidden="true"> · </span>{boards.filter(board => board.isStarred).length} starred</p>
-          </div>
+          <h1>Workspace</h1>
           <button className="workspace-primary" onClick={onCreateBoard}>
-            <Plus size={17} aria-hidden="true" /> Create board
+            <span aria-hidden="true">＋</span> Create board
           </button>
         </header>
         <BoardFilter filterBy={filterBy} setFilterBy={setFilterBy} />
@@ -148,7 +140,7 @@ export function BoardIndex({ theme, onToggleTheme }) {
             {(view === 'starred' || starredBoards.length > 0) && (
               <section className="workspace-section" aria-labelledby="starred-heading">
                 <div className="workspace-section-heading">
-                  <h2 id="starred-heading"><Star size={19} className="heading-star" aria-hidden="true" /> Starred boards</h2>
+                  <h2 id="starred-heading"><span className="heading-star" aria-hidden="true">☆</span> Starred boards</h2>
                   <span className="board-count">{starredBoards.length}</span>
                 </div>
                 {starredBoards.length ? <BoardList boards={starredBoards} {...listProps} /> : (
@@ -162,7 +154,7 @@ export function BoardIndex({ theme, onToggleTheme }) {
             {view === 'all' && (
               <section className="workspace-section" aria-labelledby="boards-heading">
                 <div className="workspace-section-heading">
-                  <h2 id="boards-heading"><Folder size={19} aria-hidden="true" /> Your boards</h2>
+                  <h2 id="boards-heading"><span aria-hidden="true">▦</span> Your boards</h2>
                   <span className="board-count">{filteredBoards.length}</span>
                 </div>
                 {!boards.length ? (
@@ -187,9 +179,4 @@ export function BoardIndex({ theme, onToggleTheme }) {
       {boardToRemove && <BoardRemove board={boardToRemove} onRemoveBoard={onRemoveBoard} onClose={onCloseDialog} />}
     </section>
   )
-}
-
-BoardIndex.propTypes = {
-  theme: PropTypes.oneOf(['light', 'dark']).isRequired,
-  onToggleTheme: PropTypes.func.isRequired,
 }

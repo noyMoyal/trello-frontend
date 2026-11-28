@@ -7,10 +7,12 @@ export function BoardGroup({
   onAddTask,
   onSelectTask,
   onRemoveTask,
+  onRemoveGroup,
 }) {
   return (
     <section className="group">
       <h4>{group.title}</h4>
+      <button onClick={() => onRemoveGroup(group.id)}>x</button>
       {group.tasks.map((task) => (
         <TaskPreview
           key={task.id}

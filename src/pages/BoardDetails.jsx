@@ -62,6 +62,16 @@ export function BoardDetails() {
     }
   }
 
+  async function onRemoveGroup(groupId) {
+    const groups = board.groups.filter((group) => group.id !== groupId)
+
+    try {
+      await updateBoard({ ...board, groups })
+    } catch (err) {
+      showErrorMsg('Cannot remove group')
+    }
+  }
+
   async function onSaveTask(updatedTask) {
     const updatedBoard = {
       ...board,
@@ -98,6 +108,7 @@ export function BoardDetails() {
                 onAddTask={onAddTask}
                 onSelectTask={setSelectedTask}
                 onRemoveTask={onRemoveTask}
+                onRemoveGroup={onRemoveGroup}
               />
             ))}
             <button onClick={onAddGroup}>+ Add another list</button>

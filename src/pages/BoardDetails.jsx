@@ -48,6 +48,20 @@ export function BoardDetails() {
     }
   }
 
+  async function onAddGroup() {
+    const title = prompt('List title?')
+    if (!title) return
+
+    const group = { id: makeId(), title, style: {}, tasks: [] }
+    const groups = [...board.groups, group]
+
+    try {
+      await updateBoard({ ...board, groups })
+    } catch (err) {
+      showErrorMsg('Cannot add list')
+    }
+  }
+
   async function onSaveTask(updatedTask) {
     const updatedBoard = {
       ...board,
@@ -86,6 +100,7 @@ export function BoardDetails() {
                 onRemoveTask={onRemoveTask}
               />
             ))}
+            <button onClick={onAddGroup}>+ Add another list</button>
           </section>
         </div>
       )}

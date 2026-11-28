@@ -16,6 +16,19 @@
     border-radius: var(--radius-list);
   }
 
+  & .group-container button {
+    margin: 0;
+    padding: 6px 12px 6px 8px;
+    border-radius: var(--radius-card);
+    background-color: transparent;
+    color: var(--clr-text-subtle);
+    text-align: start;
+
+    &:hover {
+      background-color: var(--clr-hover);
+    }
+  }
+
   & .task {
     padding: 8px 12px;
     background-color: var(--card-bg);

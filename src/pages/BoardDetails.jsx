@@ -12,6 +12,8 @@ export function BoardDetails() {
   const { boardId } = useParams()
   const board = useSelector((storeState) => storeState.boardModule.board)
   const [selectedTask, setSelectedTask] = useState(null)
+  const [isAddingGroup, setIsAddingGroup] = useState(false)
+  const [groupTitle, setGroupTitle] = useState('')
 
   useEffect(() => {
     loadBoard(boardId)
@@ -48,15 +50,16 @@ export function BoardDetails() {
     }
   }
 
-  async function onAddGroup() {
-    const title = prompt('List title?')
-    if (!title) return
+  async function onAddGroup(ev) {
+    ev.preventDefault()
+    if (!groupTitle) return
 
-    const group = { id: makeId(), title, style: {}, tasks: [] }
+    const group = { id: makeId(), title: groupTitle, style: {}, tasks: [] }
     const groups = [...board.groups, group]
 
     try {
       await updateBoard({ ...board, groups })
+      setGroupTitle('')
     } catch (err) {
       showErrorMsg('Cannot add list')
     }
@@ -109,7 +112,24 @@ export function BoardDetails() {
                 onRemoveGroup={onRemoveGroup}
               />
             ))}
-            <button onClick={onAddGroup}>+ Add another list</button>
+            {isAddingGroup ? (
+              <form className="add-group-form" onSubmit={onAddGroup}>
+                <input
+                  autoFocus
+                  value={groupTitle}
+                  onChange={(ev) => setGroupTitle(ev.target.value)}
+                  placeholder="Enter list name..."
+                />
+                <button className="btn-add">Add list</button>
+                <button type="button" onClick={() => setIsAddingGroup(false)}>
+                  x
+                </button>
+              </form>
+            ) : (
+              <button onClick={() => setIsAddingGroup(true)}>
+                + Add another list
+              </button>
+            )}
           </section>
         </div>
       )}

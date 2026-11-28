@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showErrorMsg } from '../services/event-bus.service'
@@ -93,8 +93,6 @@ export function BoardDetails() {
 
   return (
     <section className="board-details">
-      <Link to="/board">Back to list</Link>
-      <h1>Board Details</h1>
       {board && (
         <div>
           <h3>{board.title}</h3>

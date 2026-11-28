@@ -19,10 +19,7 @@ export function BoardDetails() {
     loadBoard(boardId)
   }, [boardId])
 
-  async function onAddTask(groupId) {
-    const title = prompt('Card title?')
-    if (!title) return
-
+  async function onAddTask(groupId, title) {
     const task = { id: makeId(), title }
     const groups = board.groups.map((group) =>
       group.id === groupId

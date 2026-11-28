@@ -51,6 +51,38 @@
     }
   }
 
+  & .add-task-form,
+  & .add-group-form {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 4px;
+
+    & input,
+    & textarea {
+      grid-column: 1 / -1;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: var(--radius-card);
+      background-color: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      resize: none;
+      field-sizing: content;
+    }
+  }
+
+  & .add-group-form {
+    padding: 8px;
+    background-color: var(--list-bg);
+    border-radius: var(--radius-list);
+  }
+
+  & .group-container .btn-add {
+    padding: 6px 12px;
+    background-color: var(--clr-primary);
+    color: #fff;
+  }
+
   & h4,
   & p {
     margin: 0;

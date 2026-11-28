@@ -19,6 +19,10 @@ export function BoardGroup({
     onAddTask(group.id, taskTitle)
     setTaskTitle('')
   }
+  function onKeyDownTask(ev) {
+    if (ev.key === 'Enter' && !ev.shiftKey) onSubmitTask(ev)
+  }
+
   return (
     <section className="group">
       <h4>{group.title}</h4>
@@ -35,11 +39,12 @@ export function BoardGroup({
       ))}
       {isAddingTask ? (
         <form className="add-task-form" onSubmit={onSubmitTask}>
-          <input
+          <textarea
             autoFocus
             value={taskTitle}
             onChange={(ev) => setTaskTitle(ev.target.value)}
-            placeholder="Enter a title for this card..."
+            onKeyDown={onKeyDownTask}
+            placeholder="Enter a title or paste a link"
           />
           <button className="btn-add">Add card</button>
           <button type="button" onClick={() => setIsAddingTask(false)}>

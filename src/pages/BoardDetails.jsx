@@ -117,13 +117,13 @@ export function BoardDetails() {
               onChange={(ev) => setGroupTitle(ev.target.value)}
               placeholder="Enter list name..."
             />
-            <button className="btn-add">Add list</button>
-            <button type="button" onClick={() => setIsAddingGroup(false)}>
+            <button className="btn-primary">Add list</button>
+            <button type="button" className="btn-subtle" onClick={() => setIsAddingGroup(false)}>
               x
             </button>
           </form>
         ) : (
-          <button onClick={() => setIsAddingGroup(true)}>
+          <button className="btn-subtle" onClick={() => setIsAddingGroup(true)}>
             + Add another list
           </button>
         )}

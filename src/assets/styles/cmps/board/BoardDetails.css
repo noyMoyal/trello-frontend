@@ -15,20 +15,6 @@
     line-height: 20px;
   }
 
-  & .group-container button {
-    margin: 0;
-    padding: 6px 12px 6px 8px;
-    border-radius: var(--radius-card);
-    background-color: transparent;
-    color: var(--clr-text-subtle);
-    text-align: start;
-    font: inherit;
-
-    &:hover {
-      background-color: var(--clr-hover);
-    }
-  }
-
   & .add-task-form,
   & .add-group-form {
     display: grid;
@@ -59,16 +45,6 @@
     padding: 8px;
     background-color: var(--list-bg);
     border-radius: var(--radius-list);
-  }
-
-  & .group-container .btn-add {
-    padding: 6px 12px;
-    background-color: var(--clr-primary);
-    color: #fff;
-
-    &:hover {
-      background-color: var(--clr-primary-hover);
-    }
   }
 
   & h4,

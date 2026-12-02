@@ -22,7 +22,7 @@ export function TaskPreview({
       )}
       <p>{task.title}</p>
       <button
-        className="btn-remove-task"
+        className="btn-subtle"
         onClick={(ev) => {
           ev.stopPropagation()
           onRemoveTask(task.id)

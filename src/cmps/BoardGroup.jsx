@@ -26,7 +26,7 @@ export function BoardGroup({
   return (
     <section className="group">
       <h4>{group.title}</h4>
-      <button onClick={() => onRemoveGroup(group.id)}>x</button>
+      <button className="btn-subtle" onClick={() => onRemoveGroup(group.id)}>x</button>
       <section className="task-list">
         {group.tasks.map((task) => (
           <TaskPreview
@@ -48,13 +48,13 @@ export function BoardGroup({
             onKeyDown={onKeyDownTask}
             placeholder="Enter a title or paste a link"
           />
-          <button className="btn-add">Add card</button>
-          <button type="button" onClick={() => setIsAddingTask(false)}>
+          <button className="btn-primary">Add card</button>
+          <button type="button" className="btn-subtle" onClick={() => setIsAddingTask(false)}>
             x
           </button>
         </form>
       ) : (
-        <button onClick={() => setIsAddingTask(true)}>+ Add a card</button>
+        <button className="btn-subtle" onClick={() => setIsAddingTask(true)}>+ Add a card</button>
       )}
     </section>
   )

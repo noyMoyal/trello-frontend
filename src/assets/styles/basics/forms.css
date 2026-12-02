@@ -1,14 +1,41 @@
-
 button {
-	padding: .5em .8em;
-	border: 0;
-	margin: .5em;
-	cursor: pointer;
-	background-color: var(--clr1);
-	color: whitesmoke;
+  padding: 0.5em 0.8em;
+  border: 0;
+  margin: 0.5em;
+  cursor: pointer;
+  background-color: var(--clr1);
+  color: whitesmoke;
 }
 
 button:hover {
-	transition: 0.3s;
-	background-color: var(--clr1-light)
+  transition: 0.3s;
+  background-color: var(--clr1-light);
+}
+
+.btn-primary,
+.btn-subtle {
+  margin: 0;
+  border-radius: var(--radius-card);
+  font: inherit;
+}
+
+.btn-primary {
+  padding: 6px 12px;
+  background-color: var(--clr-primary);
+  color: #fff;
+
+  &:hover {
+    background-color: var(--clr-primary-hover);
+  }
+}
+
+.btn-subtle {
+  padding: 6px 12px 6px 8px;
+  background-color: transparent;
+  color: var(--clr-text-subtle);
+  text-align: start;
+
+  &:hover {
+    background-color: var(--clr-hover);
+  }
 }

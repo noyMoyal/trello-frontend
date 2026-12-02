@@ -7,14 +7,14 @@
 
 .app-logo {
     display: block;
-    width: 100px;
+    width: 84px;
     height: auto;
     object-fit: contain;
 }
 
 @media (max-width: 480px) {
     .app-logo {
-        width: 88px;
+        width: 76px;
         height: auto;
     }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showErrorMsg } from '../services/event-bus.service'
@@ -12,15 +12,14 @@ export function BoardDetails() {
   const { boardId } = useParams()
   const board = useSelector((storeState) => storeState.boardModule.board)
   const [selectedTask, setSelectedTask] = useState(null)
+  const [isAddingGroup, setIsAddingGroup] = useState(false)
+  const [groupTitle, setGroupTitle] = useState('')
 
   useEffect(() => {
     loadBoard(boardId)
   }, [boardId])
 
-  async function onAddTask(groupId) {
-    const title = prompt('Card title?')
-    if (!title) return
-
+  async function onAddTask(groupId, title) {
     const task = { id: makeId(), title }
     const groups = board.groups.map((group) =>
       group.id === groupId
@@ -48,6 +47,31 @@ export function BoardDetails() {
     }
   }
 
+  async function onAddGroup(ev) {
+    ev.preventDefault()
+    if (!groupTitle) return
+
+    const group = { id: makeId(), title: groupTitle, style: {}, tasks: [] }
+    const groups = [...board.groups, group]
+
+    try {
+      await updateBoard({ ...board, groups })
+      setGroupTitle('')
+    } catch (err) {
+      showErrorMsg('Cannot add list')
+    }
+  }
+
+  async function onRemoveGroup(groupId) {
+    const groups = board.groups.filter((group) => group.id !== groupId)
+
+    try {
+      await updateBoard({ ...board, groups })
+    } catch (err) {
+      showErrorMsg('Cannot remove group')
+    }
+  }
+
   async function onSaveTask(updatedTask) {
     const updatedBoard = {
       ...board,
@@ -69,8 +93,6 @@ export function BoardDetails() {
 
   return (
     <section className="board-details">
-      <Link to="/board">Back to list</Link>
-      <h1>Board Details</h1>
       {board && (
         <div>
           <h3>{board.title}</h3>
@@ -84,8 +106,27 @@ export function BoardDetails() {
                 onAddTask={onAddTask}
                 onSelectTask={setSelectedTask}
                 onRemoveTask={onRemoveTask}
+                onRemoveGroup={onRemoveGroup}
               />
             ))}
+            {isAddingGroup ? (
+              <form className="add-group-form" onSubmit={onAddGroup}>
+                <input
+                  autoFocus
+                  value={groupTitle}
+                  onChange={(ev) => setGroupTitle(ev.target.value)}
+                  placeholder="Enter list name..."
+                />
+                <button className="btn-add">Add list</button>
+                <button type="button" onClick={() => setIsAddingGroup(false)}>
+                  x
+                </button>
+              </form>
+            ) : (
+              <button onClick={() => setIsAddingGroup(true)}>
+                + Add another list
+              </button>
+            )}
           </section>
         </div>
       )}

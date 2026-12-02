@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 
 export function BoardRemove({ board, onRemoveBoard, onClose }) {
   const dialogRef = useRef(null)
+  const cancelRef = useRef(null)
   const isSubmitting = useRef(false)
   const [isRemoving, setIsRemoving] = useState(false)
   const [error, setError] = useState('')
@@ -10,6 +11,7 @@ export function BoardRemove({ board, onRemoveBoard, onClose }) {
   useEffect(() => {
     const dialog = dialogRef.current
     dialog.showModal()
+    cancelRef.current.focus()
     return () => dialog.close()
   }, [])
 
@@ -41,7 +43,7 @@ export function BoardRemove({ board, onRemoveBoard, onClose }) {
         <p id="board-remove-description">“{board.title}” and all its lists and cards will be permanently deleted.</p>
         {error && <p className="board-dialog-error" role="alert">{error}</p>}
         <footer className="board-dialog-actions">
-          <button type="button" className="workspace-secondary" disabled={isRemoving} autoFocus onClick={onClose}>Cancel</button>
+          <button type="button" className="workspace-secondary" disabled={isRemoving} ref={cancelRef} onClick={onClose}>Cancel</button>
           <button className="workspace-danger" disabled={isRemoving}>{isRemoving ? 'Deleting…' : 'Delete board'}</button>
         </footer>
       </form>

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Folder, LayoutGrid, Star } from 'lucide-react'
 import { AppLogo } from '../cmps/AppLogo'
 import { HomeBoardPreview } from '../cmps/home/HomeBoardPreview'
@@ -28,6 +28,66 @@ const features = [
 
 export function HomePage() {
     const [feature, setFeature] = useState('boards')
+    const scrollFrame = useRef(null)
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        function onCancelScroll(ev) {
+            if (ev.type === 'keydown' && !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Escape', 'Tab'].includes(ev.key)) return
+            cancelAnimationFrame(scrollFrame.current)
+            scrollFrame.current = null
+        }
+
+        window.addEventListener('wheel', onCancelScroll, { passive: true })
+        window.addEventListener('touchstart', onCancelScroll, { passive: true })
+        window.addEventListener('pointerdown', onCancelScroll)
+        window.addEventListener('keydown', onCancelScroll)
+        window.addEventListener('resize', onCancelScroll)
+        return () => {
+            cancelAnimationFrame(scrollFrame.current)
+            window.removeEventListener('wheel', onCancelScroll)
+            window.removeEventListener('touchstart', onCancelScroll)
+            window.removeEventListener('pointerdown', onCancelScroll)
+            window.removeEventListener('keydown', onCancelScroll)
+            window.removeEventListener('resize', onCancelScroll)
+        }
+    }, [])
+
+    function onScrollToSection(ev) {
+        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
+        const hash = ev.currentTarget.hash
+        const section = document.getElementById(hash.slice(1))
+        if (!section) return
+        ev.preventDefault()
+        cancelAnimationFrame(scrollFrame.current)
+        const startTop = window.scrollY
+        const marginTop = parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+        const maxTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+        const targetTop = Math.max(0, Math.min(maxTop, startTop + section.getBoundingClientRect().top - marginTop))
+        const distance = targetTop - startTop
+        navigate(hash, { replace: window.location.hash === hash })
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(distance) < 1) {
+            window.scrollTo(0, targetTop)
+            section.querySelector('h1, h2').focus({ preventScroll: true })
+            scrollFrame.current = null
+            return
+        }
+
+        const startTime = performance.now()
+        function scrollToSection(time) {
+            const progress = Math.min((time - startTime) / 1000, 1)
+            const easedProgress = (1 - Math.cos(Math.PI * progress)) / 2
+            window.scrollTo(0, startTop + distance * easedProgress)
+            if (progress < 1) {
+                scrollFrame.current = requestAnimationFrame(scrollToSection)
+            } else {
+                scrollFrame.current = null
+                section.querySelector('h1, h2').focus({ preventScroll: true })
+            }
+        }
+        scrollFrame.current = requestAnimationFrame(scrollToSection)
+    }
 
     return (
         <div className="home" id="top">
@@ -35,11 +95,11 @@ export function HomePage() {
                 <div className="home-container home-hero-content">
                     <div className="home-hero-copy">
                         <span className="home-eyebrow">A little structure. A lot of possibility.</span>
-                        <h1 id="home-heading">Make room for<br />work that matters.</h1>
+                        <h1 id="home-heading" tabIndex={-1}>Make room for<br />work that matters.</h1>
                         <p>From a passing idea to a project you’re proud of. Bring your plans, tasks, and team together in one clear Workspace.</p>
                         <div className="home-hero-actions">
                             <Link to="/board" className="home-primary">Open your Workspace <ArrowRight size={18} aria-hidden="true" /></Link>
-                            <a href="#features" className="home-text-link">See how it works <span aria-hidden="true">↓</span></a>
+                            <a href="#features" className="home-text-link" onClick={onScrollToSection}>See how it works <span aria-hidden="true">↓</span></a>
                         </div>
                         <span className="home-hero-note">Start with a board. Make it your own.</span>
                     </div>
@@ -49,7 +109,7 @@ export function HomePage() {
             <section className="home-features home-container" id="features" aria-labelledby="home-features-heading">
                 <div className="home-section-heading">
                     <span className="home-eyebrow">YOUR WORK, WITH A LITTLE MORE CLARITY</span>
-                    <h2 id="home-features-heading">A place for every project.<br />A clear next step for you.</h2>
+                    <h2 id="home-features-heading" tabIndex={-1}>A place for every project.<br />A clear next step for you.</h2>
                     <p>Simple tools to turn a busy day into a plan you can follow.</p>
                 </div>
                 <div className="home-features-content">
@@ -86,7 +146,7 @@ export function HomePage() {
                 <nav aria-label="Footer navigation">
                     <Link to="/board">Workspace</Link>
                     <Link to="/auth/login">Log in</Link>
-                    <a href="#top">Back to top ↑</a>
+                    <a href="#top" onClick={onScrollToSection}>Back to top ↑</a>
                 </nav>
             </footer>
         </div>

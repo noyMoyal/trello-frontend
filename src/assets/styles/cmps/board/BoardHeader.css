@@ -1,0 +1,54 @@
+.board-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.24);
+  font-size: 14px;
+
+  & h1 {
+    margin: 0;
+    padding: 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 32px;
+    color: #fff;
+  }
+
+  & .board-members {
+    display: grid;
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & .board-members li {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--clr-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  & .btn-subtle {
+    padding: 6px;
+    color: #fff;
+  }
+
+  & .btn-share {
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: #dcdfe4;
+    color: #172b4d;
+    font: inherit;
+    font-weight: 500;
+  }
+}

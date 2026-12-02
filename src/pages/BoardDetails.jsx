@@ -6,6 +6,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { loadBoard, updateBoard } from '../store/actions/board.actions'
 import { makeId } from '../services/util.service'
 import { BoardGroup } from '../cmps/BoardGroup'
+import { BoardHeader } from '../cmps/BoardHeader'
 import { TaskEdit } from '../cmps/task/TaskEdit'
 
 export function BoardDetails() {
@@ -72,6 +73,14 @@ export function BoardDetails() {
     }
   }
 
+  async function onToggleStar() {
+    try {
+      await updateBoard({ ...board, isStarred: !board.isStarred })
+    } catch (err) {
+      showErrorMsg('Cannot star board')
+    }
+  }
+
   async function onSaveTask(updatedTask) {
     const updatedBoard = {
       ...board,
@@ -95,7 +104,7 @@ export function BoardDetails() {
 
   return (
     <section className="board-details">
-      <h3>{board.title}</h3>
+      <BoardHeader board={board} onToggleStar={onToggleStar} />
       <section className="group-container">
         {board.groups.map((group) => (
           <BoardGroup
@@ -118,7 +127,11 @@ export function BoardDetails() {
               placeholder="Enter list name..."
             />
             <button className="btn-primary">Add list</button>
-            <button type="button" className="btn-subtle" onClick={() => setIsAddingGroup(false)}>
+            <button
+              type="button"
+              className="btn-subtle"
+              onClick={() => setIsAddingGroup(false)}
+            >
               x
             </button>
           </form>

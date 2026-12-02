@@ -1,6 +1,7 @@
 import { storageService } from '../async-storage.service'
 import { loadFromStorage, saveToStorage } from '../util.service'
 import { userService } from '../user'
+import { filterBoards, normalizeBoard, prepareBoardForSave } from './board.util'
 
 const STORAGE_KEY = 'board'
 
@@ -12,46 +13,29 @@ export const boardService = {
   save,
   remove,
 }
-window.cs = boardService
 
 async function query(filterBy = { txt: '' }) {
-  var boards = await storageService.query(STORAGE_KEY)
-  const { txt, sortField, sortDir } = filterBy
-
-  if (txt) {
-    const regex = new RegExp(filterBy.txt, 'i')
-    boards = boards.filter((board) => regex.test(board.title))
-  }
-  if (sortField === 'title') {
-    boards.sort(
-      (board1, board2) =>
-        board1[sortField].localeCompare(board2[sortField]) * +sortDir,
-    )
-  }
-
-  boards = boards.map(({ _id, title, isStarred, style, createdBy }) => ({
-    _id,
-    title,
-    isStarred,
-    style,
-    createdBy,
-  }))
-  return boards
+  const boards = await storageService.query(STORAGE_KEY)
+  return filterBoards(boards.map(normalizeBoard), filterBy)
+    .map(({ _id, title, isStarred, style, createdBy, collections, createdAt, updatedAt, lastActivityAt }) => ({
+      _id, title, isStarred, style, createdBy, collections, createdAt, updatedAt, lastActivityAt,
+    }))
 }
 
-function getById(boardId) {
-  return storageService.get(STORAGE_KEY, boardId)
+async function getById(boardId) {
+  const board = await storageService.get(STORAGE_KEY, boardId)
+  return normalizeBoard(board)
 }
 
 async function remove(boardId) {
-  // throw new Error('Nope')
   await storageService.remove(STORAGE_KEY, boardId)
 }
 
 async function save(board) {
   var savedBoard
   if (board._id) {
-    savedBoard = await storageService.put(STORAGE_KEY, board)
+    const previousBoard = await getById(board._id)
+    savedBoard = await storageService.put(STORAGE_KEY, prepareBoardForSave(board, previousBoard))
   } else {
     const loggedinUser = userService.getLoggedinUser() || {
       _id: 'guest', fullname: 'Guest', imgUrl: '',
@@ -64,14 +48,14 @@ async function save(board) {
       members: board.members,
       groups: board.groups,
       activities: board.activities,
-      // Later, createdBy is set by the backend
+      collections: board.collections || [],
       createdBy: {
         _id: loggedinUser._id,
         fullname: loggedinUser.fullname,
         imgUrl: loggedinUser.imgUrl,
       },
     }
-    savedBoard = await storageService.post(STORAGE_KEY, boardToSave)
+    savedBoard = await storageService.post(STORAGE_KEY, prepareBoardForSave(boardToSave))
   }
   return savedBoard
 }

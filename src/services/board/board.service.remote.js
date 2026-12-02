@@ -1,4 +1,5 @@
 import { httpService } from '../http.service'
+import { filterBoards, normalizeBoard, prepareBoardForSave } from './board.util'
 
 export const boardService = {
   query,
@@ -8,22 +9,26 @@ export const boardService = {
 }
 
 async function query(filterBy = { txt: '' }) {
-  return httpService.get(`board`, filterBy)
+  const boards = await httpService.get('board')
+  return filterBoards(boards.map(normalizeBoard), filterBy)
 }
 
-function getById(boardId) {
-  return httpService.get(`board/${boardId}`)
+async function getById(boardId) {
+  const board = await httpService.get(`board/${boardId}`)
+  return normalizeBoard(board)
 }
 
 async function remove(boardId) {
   return httpService.delete(`board/${boardId}`)
 }
+
 async function save(board) {
   var savedBoard
   if (board._id) {
-    savedBoard = await httpService.put(`board/${board._id}`, board)
+    const previousBoard = await getById(board._id)
+    savedBoard = await httpService.put(`board/${board._id}`, prepareBoardForSave(board, previousBoard))
   } else {
-    savedBoard = await httpService.post('board', board)
+    savedBoard = await httpService.post('board', prepareBoardForSave(board))
   }
-  return savedBoard
+  return normalizeBoard(savedBoard)
 }

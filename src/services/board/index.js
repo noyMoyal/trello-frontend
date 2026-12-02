@@ -13,21 +13,23 @@ function getEmptyBoard() {
     members: [],
     groups: [],
     activities: [],
+    collections: [],
+    createdAt: 0,
+    updatedAt: 0,
+    lastActivityAt: 0,
   }
 }
 
 function getDefaultFilter() {
   return {
     txt: '',
-    sortField: '',
-    sortDir: '',
+    collection: '',
+    sortField: 'lastActivityAt',
+    sortDir: -1,
   }
 }
 
 const service = VITE_LOCAL === 'true' ? local : remote
 export const boardService = { getEmptyBoard, getDefaultFilter, ...service }
-
-// Easy access to this service from the dev tools console
-// when using script - dev / dev:local
 
 if (DEV) window.boardService = boardService

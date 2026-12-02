@@ -1,11 +1,12 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { AppLogo } from '../AppLogo'
 
 import { logout } from '../../store/actions/user.actions'
 import { showErrorMsg, showSuccessMsg } from '../../services/event-bus.service'
 
-export function WorkspaceHeader() {
+export function WorkspaceHeader({ theme }) {
     const user = useSelector(storeState => storeState.userModule.user)
     const navigate = useNavigate()
 
@@ -20,14 +21,13 @@ export function WorkspaceHeader() {
     }
 
     return (
-        <header className="app-header full workspace-app-header">
-            <nav aria-label="Main navigation">
+        <header className="workspace-app-header">
+            <nav aria-label="Account navigation">
                 <Link to="/" className="logo">
-                    <AppLogo />
+                    <AppLogo isDark={theme === 'dark'} />
                 </Link>
-                <NavLink to="/board">Workspace</NavLink>
                 {!user && <>
-                    <span className="workspace-guest">Guest workspace</span>
+                    <span className="workspace-guest">Guest</span>
                     <Link to="/auth/login" className="login-link">Login</Link>
                 </>}
                 {user && (
@@ -42,4 +42,8 @@ export function WorkspaceHeader() {
             </nav>
         </header>
     )
+}
+
+WorkspaceHeader.propTypes = {
+    theme: PropTypes.oneOf(['light', 'dark']).isRequired,
 }

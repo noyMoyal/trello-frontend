@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router'
 
 import { HomePage } from './pages/HomePage'
@@ -7,35 +8,55 @@ import { BoardDetails } from './pages/BoardDetails'
 import { UserDetails } from './pages/UserDetails'
 
 import { AppHeader } from './cmps/AppHeader'
-import { WorkspaceHeader } from './cmps/workspace/WorkspaceHeader'
 import { AppFooter } from './cmps/AppFooter'
+import { WorkspaceHeader } from './cmps/workspace/WorkspaceHeader'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 
 export function RootCmp() {
-  const { pathname } = useLocation()
-  const isWorkspace = pathname.replace(/\/$/, '') === '/board'
-  const isBoardPage = pathname.startsWith('/board/')
+    const { pathname } = useLocation()
+    const isWorkspace = pathname.replace(/\/$/, '') === '/board'
+    const isBoardPage = pathname.startsWith('/board/')
+    const [theme, setTheme] = useState(() => {
+        try {
+            return localStorage.getItem('taskio-theme') === 'dark' ? 'dark' : 'light'
+        } catch {
+            return 'light'
+        }
+    })
 
-  return (
-    <div
-      className={`main-container ${isWorkspace || isBoardPage ? 'workspace-layout' : ''}`}
-    >
-      {isWorkspace || isBoardPage ? <WorkspaceHeader /> : <AppHeader />}
-      <UserMsg />
-      <main>
-        <Routes>
-          <Route path="" element={<HomePage />} />
-          <Route path="board" element={<BoardIndex />} />
-          <Route path="board/:boardId" element={<BoardDetails />} />
-          <Route path="user/:id" element={<UserDetails />} />
-          <Route path="auth" element={<LoginSignup />}>
-            <Route path="login" element={<Login />} />
-            <Route path="signup" element={<Signup />} />
-          </Route>
-        </Routes>
-      </main>
-      {!isWorkspace && !isBoardPage && <AppFooter />}
-    </div>
-  )
+    function onToggleTheme() {
+        const nextTheme = theme === 'light' ? 'dark' : 'light'
+        setTheme(nextTheme)
+        try {
+            localStorage.setItem('taskio-theme', nextTheme)
+        } catch (err) {
+            console.log('Cannot save theme preference', err)
+        }
+    }
+
+    return (
+        <div
+            className={`main-container ${isWorkspace || isBoardPage ? 'workspace-layout' : ''}`}
+            data-theme={isWorkspace || isBoardPage ? theme : undefined}
+        >
+            {isBoardPage && <WorkspaceHeader theme={theme} />}
+            {!isWorkspace && !isBoardPage && <AppHeader />}
+            <UserMsg />
+
+            <main>
+                <Routes>
+                    <Route path="" element={<HomePage />} />
+                    <Route path="board" element={<BoardIndex theme={theme} onToggleTheme={onToggleTheme} />} />
+                    <Route path="board/:boardId" element={<BoardDetails />} />
+                    <Route path="user/:id" element={<UserDetails />} />
+                    <Route path="auth" element={<LoginSignup />}>
+                        <Route path="login" element={<Login />} />
+                        <Route path="signup" element={<Signup />} />
+                    </Route>
+                </Routes>
+            </main>
+            {!isWorkspace && !isBoardPage && <AppFooter />}
+        </div>
+    )
 }

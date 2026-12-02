@@ -1,32 +1,57 @@
 import PropTypes from 'prop-types'
-export function BoardFilter({ filterBy, setFilterBy }) {
+import { WorkspaceIcon } from './workspace/WorkspaceIcon'
+
+export function BoardFilter({ filterBy, setFilterBy, collections }) {
   function onSetSort(ev) {
-    const sortDir = +ev.target.value
-    setFilterBy({ ...filterBy, sortField: sortDir ? 'title' : '', sortDir })
+    const [sortField, sortDir] = ev.target.value.split(':')
+    setFilterBy({ ...filterBy, sortField, sortDir: +sortDir })
   }
 
   return (
     <div className="board-filter">
-      <label className="board-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-          <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
-        </svg>
-        <input type="search" name="txt" aria-label="Search boards" value={filterBy.txt}
-          placeholder="Search your boards" onChange={ev => setFilterBy({ ...filterBy, txt: ev.target.value })} />
-      </label>
       <label className="board-sort">
         <span>Sort by</span>
-        <select value={filterBy.sortField ? filterBy.sortDir : 0} onChange={onSetSort}>
-          <option value="0">Default order</option>
-          <option value="1">Name (A–Z)</option>
-          <option value="-1">Name (Z–A)</option>
-        </select>
+        <span className="board-select">
+          <select value={`${filterBy.sortField}:${filterBy.sortDir}`} onChange={onSetSort}>
+            <option value="lastActivityAt:-1">Most recently active</option>
+            <option value="lastActivityAt:1">Least recently active</option>
+            <option value="title:1">Alphabetically A–Z</option>
+            <option value="title:-1">Alphabetically Z–A</option>
+          </select>
+          <WorkspaceIcon name="chevron-down" />
+        </span>
+      </label>
+      <label className="board-sort">
+        <span>Filter by</span>
+        <span className="board-select">
+          <select
+            aria-label="Filter by collection"
+            value={filterBy.collection}
+            onChange={ev => setFilterBy({ ...filterBy, collection: ev.target.value })}
+          >
+            <option value="">All collections</option>
+            {collections.map(collection => (
+              <option key={collection.toLowerCase()} value={collection}>
+                {collection}
+              </option>
+            ))}
+            {filterBy.collection && !collections.includes(filterBy.collection) && (
+              <option value={filterBy.collection}>{filterBy.collection}</option>
+            )}
+          </select>
+          <WorkspaceIcon name="chevron-down" />
+        </span>
       </label>
     </div>
   )
 }
 
 BoardFilter.propTypes = {
-  filterBy: PropTypes.shape({ txt: PropTypes.string.isRequired, sortField: PropTypes.string, sortDir: PropTypes.oneOfType([PropTypes.string, PropTypes.number]) }).isRequired,
+  filterBy: PropTypes.shape({
+    collection: PropTypes.string.isRequired,
+    sortField: PropTypes.string,
+    sortDir: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  }).isRequired,
   setFilterBy: PropTypes.func.isRequired,
+  collections: PropTypes.arrayOf(PropTypes.string).isRequired,
 }

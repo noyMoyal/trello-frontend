@@ -40,7 +40,7 @@ export function BoardGroup({
         ))}
       </section>
       {isAddingTask ? (
-        <form className="add-task-form" onSubmit={onSubmitTask}>
+        <form className="add-form" onSubmit={onSubmitTask}>
           <textarea
             autoFocus
             value={taskTitle}

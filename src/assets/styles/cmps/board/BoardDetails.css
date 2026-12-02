@@ -15,32 +15,6 @@
     line-height: 20px;
   }
 
-  & .add-task-form,
-  & .add-group-form {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    align-items: center;
-    gap: 4px;
-
-    & input,
-    & textarea {
-      grid-column: 1 / -1;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: var(--radius-card);
-      background-color: var(--card-bg);
-      box-shadow: var(--card-shadow);
-      font: inherit;
-      resize: none;
-      field-sizing: content;
-      min-height: 56px;
-
-      &:focus {
-        outline: none;
-      }
-    }
-  }
-
   & .add-group-form {
     padding: 8px;
     background-color: var(--list-bg);

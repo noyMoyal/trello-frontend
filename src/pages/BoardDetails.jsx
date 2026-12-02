@@ -110,7 +110,7 @@ export function BoardDetails() {
           />
         ))}
         {isAddingGroup ? (
-          <form className="add-group-form" onSubmit={onAddGroup}>
+          <form className="add-form add-group-form" onSubmit={onAddGroup}>
             <input
               autoFocus
               value={groupTitle}

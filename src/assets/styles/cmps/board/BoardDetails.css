@@ -7,6 +7,7 @@
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: var(--list-width);
+    grid-template-rows: 100%;
     gap: 12px;
     align-items: start;
     overflow-x: auto;
@@ -16,10 +17,19 @@
 
   & .group {
     display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    max-height: 100%;
     gap: 8px;
     padding: 8px;
     background-color: var(--list-bg);
     border-radius: var(--radius-list);
+  }
+
+  & .task-list {
+    display: grid;
+    gap: 8px;
+    overflow-y: auto;
+    scrollbar-color: #8c8f97 var(--list-bg);
   }
 
   & .group-container button {

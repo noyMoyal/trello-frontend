@@ -27,16 +27,18 @@ export function BoardGroup({
     <section className="group">
       <h4>{group.title}</h4>
       <button onClick={() => onRemoveGroup(group.id)}>x</button>
-      {group.tasks.map((task) => (
-        <TaskPreview
-          key={task.id}
-          task={task}
-          labels={labels}
-          members={members}
-          onSelectTask={onSelectTask}
-          onRemoveTask={onRemoveTask}
-        />
-      ))}
+      <section className="task-list">
+        {group.tasks.map((task) => (
+          <TaskPreview
+            key={task.id}
+            task={task}
+            labels={labels}
+            members={members}
+            onSelectTask={onSelectTask}
+            onRemoveTask={onRemoveTask}
+          />
+        ))}
+      </section>
       {isAddingTask ? (
         <form className="add-task-form" onSubmit={onSubmitTask}>
           <textarea

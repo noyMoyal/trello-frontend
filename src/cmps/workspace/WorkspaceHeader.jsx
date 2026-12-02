@@ -2,11 +2,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { AppLogo } from '../AppLogo'
+import { WorkspaceThemeToggle } from './WorkspaceThemeToggle'
 
 import { logout } from '../../store/actions/user.actions'
 import { showErrorMsg, showSuccessMsg } from '../../services/event-bus.service'
 
-export function WorkspaceHeader({ theme }) {
+export function WorkspaceHeader({ theme, onToggleTheme }) {
     const user = useSelector(storeState => storeState.userModule.user)
     const navigate = useNavigate()
 
@@ -39,6 +40,7 @@ export function WorkspaceHeader({ theme }) {
                         <button onClick={onLogout}>Logout</button>
                     </div>
                 )}
+                {onToggleTheme && <WorkspaceThemeToggle theme={theme} onToggleTheme={onToggleTheme} />}
             </nav>
         </header>
     )
@@ -46,4 +48,5 @@ export function WorkspaceHeader({ theme }) {
 
 WorkspaceHeader.propTypes = {
     theme: PropTypes.oneOf(['light', 'dark']).isRequired,
+    onToggleTheme: PropTypes.func,
 }

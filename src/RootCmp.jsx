@@ -40,7 +40,7 @@ export function RootCmp() {
             className={`main-container ${isWorkspace || isBoardPage ? 'workspace-layout' : ''}`}
             data-theme={isWorkspace || isBoardPage ? theme : undefined}
         >
-            {isBoardPage && <WorkspaceHeader theme={theme} />}
+            {isBoardPage && <WorkspaceHeader theme={theme} onToggleTheme={onToggleTheme} />}
             {!isWorkspace && !isBoardPage && <AppHeader />}
             <UserMsg />
 

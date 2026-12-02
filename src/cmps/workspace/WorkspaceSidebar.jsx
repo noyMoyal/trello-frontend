@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types'
-import { Moon, Sun } from 'lucide-react'
 import { WorkspaceHeader } from './WorkspaceHeader'
 import { WorkspaceIcon } from './WorkspaceIcon'
+import { WorkspaceThemeToggle } from './WorkspaceThemeToggle'
 
 export function WorkspaceSidebar({
   view,
@@ -57,10 +57,7 @@ export function WorkspaceSidebar({
           <button onClick={onCreateBoard}><WorkspaceIcon name="plus" /> Create a board</button>
         </div>
         <div className="sidebar-appearance">
-          <button type="button" className="workspace-theme-toggle" aria-label="Dark mode" aria-pressed={theme === 'dark'}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={onToggleTheme}>
-            {theme === 'dark' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
-          </button>
+          <WorkspaceThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
         </div>
       </div>
     </aside>

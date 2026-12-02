@@ -31,6 +31,17 @@
         background: #fff;
         border-bottom: 1px solid #091e420f;
 
+        @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+            background: rgb(255 255 255 / 74%);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        @media (prefers-reduced-transparency: reduce) {
+            background: #fff;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
     }
 
     .app-header nav {

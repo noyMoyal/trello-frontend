@@ -91,47 +91,45 @@ export function BoardDetails() {
     }
   }
 
+  if (!board) return <div>Loading...</div>
+
   return (
     <section className="board-details">
-      {board && (
-        <div>
-          <h3>{board.title}</h3>
-          <section className="group-container">
-            {board.groups.map((group) => (
-              <BoardGroup
-                key={group.id}
-                group={group}
-                labels={board.labels}
-                members={board.members}
-                onAddTask={onAddTask}
-                onSelectTask={setSelectedTask}
-                onRemoveTask={onRemoveTask}
-                onRemoveGroup={onRemoveGroup}
-              />
-            ))}
-            {isAddingGroup ? (
-              <form className="add-group-form" onSubmit={onAddGroup}>
-                <input
-                  autoFocus
-                  value={groupTitle}
-                  onChange={(ev) => setGroupTitle(ev.target.value)}
-                  placeholder="Enter list name..."
-                />
-                <button className="btn-add">Add list</button>
-                <button type="button" onClick={() => setIsAddingGroup(false)}>
-                  x
-                </button>
-              </form>
-            ) : (
-              <button onClick={() => setIsAddingGroup(true)}>
-                + Add another list
-              </button>
-            )}
-          </section>
-        </div>
-      )}
+      <h3>{board.title}</h3>
+      <section className="group-container">
+        {board.groups.map((group) => (
+          <BoardGroup
+            key={group.id}
+            group={group}
+            labels={board.labels}
+            members={board.members}
+            onAddTask={onAddTask}
+            onSelectTask={setSelectedTask}
+            onRemoveTask={onRemoveTask}
+            onRemoveGroup={onRemoveGroup}
+          />
+        ))}
+        {isAddingGroup ? (
+          <form className="add-group-form" onSubmit={onAddGroup}>
+            <input
+              autoFocus
+              value={groupTitle}
+              onChange={(ev) => setGroupTitle(ev.target.value)}
+              placeholder="Enter list name..."
+            />
+            <button className="btn-add">Add list</button>
+            <button type="button" onClick={() => setIsAddingGroup(false)}>
+              x
+            </button>
+          </form>
+        ) : (
+          <button onClick={() => setIsAddingGroup(true)}>
+            + Add another list
+          </button>
+        )}
+      </section>
 
-      {selectedTask && board && (
+      {selectedTask && (
         <TaskEdit
           task={selectedTask}
           board={board}

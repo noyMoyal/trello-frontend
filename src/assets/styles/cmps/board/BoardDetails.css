@@ -1,4 +1,8 @@
 .board-details {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: calc(100vh - 64px);
+
   & .group-container {
     display: grid;
     grid-auto-flow: column;

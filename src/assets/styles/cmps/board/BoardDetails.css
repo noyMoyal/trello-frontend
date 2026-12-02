@@ -1,4 +1,17 @@
 .board-details {
+  --card-hover-bg: #f7f8f9;
+  color: #172b4d;
+
+  .workspace-layout[data-theme='dark'] & {
+    --list-bg: #101214;
+    --card-bg: #22272b;
+    --card-hover-bg: #282e33;
+    --card-shadow: 0 1px 1px #0006;
+    --clr-text-subtle: #9fadbc;
+    --clr-hover: #ffffff14;
+    color: var(--workspace-text);
+  }
+
   & .group-container {
     display: grid;
     grid-auto-flow: column;
@@ -37,6 +50,11 @@
     background-color: var(--card-bg);
     border-radius: var(--radius-card);
     box-shadow: var(--card-shadow);
+
+    &:hover {
+      background-color: var(--card-hover-bg);
+    }
+
     & .task-labels {
       display: grid;
       grid-auto-flow: column;
@@ -68,6 +86,7 @@
       border: 0;
       border-radius: var(--radius-card);
       background-color: var(--card-bg);
+      color: inherit;
       box-shadow: var(--card-shadow);
       font: inherit;
       resize: none;

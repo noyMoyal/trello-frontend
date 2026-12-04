@@ -44,9 +44,12 @@ async function update({ _id, score }) {
 
 async function login(userCred) {
     const users = await storageService.query('user')
-    const user = users.find(user => user.username === userCred.username)
+    const user = users.find(user =>
+        user.username === userCred.username && user.password === userCred.password,
+    )
 
-    if (user) return saveLoggedinUser(user)
+    if (!userCred.username || !userCred.password || !user) throw new Error('Invalid credentials')
+    return saveLoggedinUser(user)
 }
 
 async function signup(userCred) {
@@ -75,19 +78,4 @@ function saveLoggedinUser(user) {
     }
 	sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
 	return user
-}
-
-// To quickly create an admin user, uncomment the next line
-// _createAdmin()
-async function _createAdmin() {
-    const user = {
-        username: 'admin',
-        password: 'admin',
-        fullname: 'Mustafa Adminsky',
-        imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
-        score: 10000,
-    }
-
-    const newUser = await storageService.post('user', userCred)
-    console.log('newUser: ', newUser)
 }

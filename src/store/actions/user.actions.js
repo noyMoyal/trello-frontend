@@ -30,6 +30,7 @@ export async function removeUser(userId) {
 export async function login(credentials) {
     try {
         const user = await userService.login(credentials)
+        if (!user) throw new Error('Invalid credentials')
         store.dispatch({
             type: SET_USER,
             user
@@ -37,7 +38,7 @@ export async function login(credentials) {
         socketService.login(user._id)
         return user
     } catch (err) {
-        console.log('Cannot login', err)
+        console.log('Cannot login', err.message)
         throw err
     }
 }

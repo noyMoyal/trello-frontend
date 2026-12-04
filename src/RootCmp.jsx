@@ -16,6 +16,7 @@ import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 export function RootCmp() {
     const { pathname } = useLocation()
     const isHome = pathname === '/'
+    const isAuth = pathname === '/auth' || pathname.startsWith('/auth/')
     const isWorkspace = pathname.replace(/\/$/, '') === '/board'
     const isBoardPage = pathname.startsWith('/board/')
     const [theme, setTheme] = useState(() => {
@@ -36,13 +37,18 @@ export function RootCmp() {
         }
     }
 
+    let layoutClass = ''
+    if (isHome) layoutClass = 'home-layout'
+    else if (isAuth) layoutClass = 'auth-layout'
+    else if (isWorkspace || isBoardPage) layoutClass = 'workspace-layout'
+
     return (
         <div
-            className={`main-container ${isHome ? 'home-layout' : isWorkspace || isBoardPage ? 'workspace-layout' : ''}`}
+            className={`main-container ${layoutClass}`}
             data-theme={isWorkspace || isBoardPage ? theme : undefined}
         >
             {isBoardPage && <WorkspaceHeader theme={theme} onToggleTheme={onToggleTheme} />}
-            {!isWorkspace && !isBoardPage && <AppHeader isHome={isHome} />}
+            {!isAuth && !isWorkspace && !isBoardPage && <AppHeader isHome={isHome} />}
             <UserMsg />
 
             <main>
@@ -57,7 +63,7 @@ export function RootCmp() {
                     </Route>
                 </Routes>
             </main>
-            {!isHome && !isWorkspace && !isBoardPage && <AppFooter />}
+            {!isHome && !isAuth && !isWorkspace && !isBoardPage && <AppFooter />}
         </div>
     )
 }

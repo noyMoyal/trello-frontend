@@ -41,7 +41,18 @@
     }
 
     .sidebar-toggle {
-        display: none;
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        padding: 8px;
+        color: var(--workspace-muted);
+        border-radius: 4px;
+        background: transparent;
+        border: 0;
     }
 
     .sidebar-workspace {
@@ -202,20 +213,6 @@
             width: min(248px, calc(100vw - 48px));
         }
 
-        .sidebar-toggle {
-            display: grid;
-            place-items: center;
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 32px;
-            height: 32px;
-            padding: 8px;
-            color: var(--workspace-muted);
-            border-radius: 4px;
-            background: transparent;
-            border: 0;
-        }
 
         .workspace-sidebar-content {
             padding-top: 16px;

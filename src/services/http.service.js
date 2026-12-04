@@ -1,6 +1,6 @@
 import Axios from 'axios'
 
-const BASE_URL = process.env.NODE_ENV === 'production'
+const BASE_URL = import.meta.env.PROD
     ? '/api/'
     : '//localhost:3030/api/'
 
@@ -32,9 +32,10 @@ async function ajax(endpoint, method = 'GET', data = null) {
         const res = await axios(options)
         return res.data
     } catch (err) {
-        console.log(`Had Issues ${method}ing to the backend, endpoint: ${endpoint}, with data: `, data)
-        console.dir(err)
-        if (err.response && err.response.status === 401) {
+        console.log(`Had Issues ${method}ing to the backend, endpoint: ${endpoint}`)
+        console.log('Request failed', err.response?.status || err.message)
+        const isAuthRequest = endpoint === 'auth/login' || endpoint === 'auth/signup'
+        if (err.response && err.response.status === 401 && !isAuthRequest) {
             sessionStorage.clear()
             window.location.assign('/')
         }

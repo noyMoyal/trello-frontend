@@ -1,4 +1,5 @@
 import { storageService } from '../async-storage.service'
+import { prepareSignupCredentials } from './user.util'
 
 const STORAGE_KEY_LOGGEDIN_USER = 'loggedinUser'
 
@@ -45,7 +46,7 @@ async function update({ _id, score }) {
 async function login(userCred) {
     const users = await storageService.query('user')
     const user = users.find(user =>
-        user.username === userCred.username && user.password === userCred.password,
+        user.username.toLowerCase() === userCred.username?.trim().toLowerCase() && user.password === userCred.password,
     )
 
     if (!userCred.username || !userCred.password || !user) throw new Error('Invalid credentials')
@@ -53,10 +54,17 @@ async function login(userCred) {
 }
 
 async function signup(userCred) {
-    if (!userCred.imgUrl) userCred.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
-    userCred.score = 10000
+    const credentials = prepareSignupCredentials(userCred)
+    const users = await storageService.query('user')
+    if (users.some(user => user.username.toLowerCase() === credentials.username.toLowerCase())) {
+        const error = new Error('Username is already taken')
+        error.code = 'USERNAME_TAKEN'
+        throw error
+    }
+    if (!credentials.imgUrl) credentials.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
+    credentials.score = 10000
 
-    const user = await storageService.post('user', userCred)
+    const user = await storageService.post('user', credentials)
     return saveLoggedinUser(user)
 }
 

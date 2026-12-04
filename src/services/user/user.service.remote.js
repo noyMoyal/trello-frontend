@@ -1,4 +1,5 @@
 import { httpService } from '../http.service'
+import { prepareSignupCredentials } from './user.util'
 
 const STORAGE_KEY_LOGGEDIN_USER = 'loggedinUser'
 
@@ -43,11 +44,17 @@ async function login(userCred) {
 }
 
 async function signup(userCred) {
-	if (!userCred.imgUrl) userCred.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
-	userCred.score = 10000
+    const credentials = prepareSignupCredentials(userCred)
+    if (!credentials.imgUrl) credentials.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
+    credentials.score = 10000
 
-    const user = await httpService.post('auth/signup', userCred)
-	return saveLoggedinUser(user)
+    try {
+        const user = await httpService.post('auth/signup', credentials)
+        return saveLoggedinUser(user)
+    } catch (err) {
+        if (err.response?.status === 409) err.code = 'USERNAME_TAKEN'
+        throw err
+    }
 }
 
 async function logout() {

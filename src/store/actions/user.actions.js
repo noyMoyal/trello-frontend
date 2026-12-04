@@ -46,6 +46,7 @@ export async function login(credentials) {
 export async function signup(credentials) {
     try {
         const user = await userService.signup(credentials)
+        if (!user) throw new Error('Cannot create account')
         store.dispatch({
             type: SET_USER,
             user
@@ -53,7 +54,7 @@ export async function signup(credentials) {
         socketService.login(user._id)
         return user
     } catch (err) {
-        console.log('Cannot signup', err)
+        console.log('Cannot signup', err.message)
         throw err
     }
 }

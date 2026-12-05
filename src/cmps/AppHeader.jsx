@@ -6,7 +6,8 @@ import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { logout } from '../store/actions/user.actions'
 import { AppLogo } from './AppLogo'
 
-export function AppHeader({ isHome = false }) {
+export function AppHeader({ isHome = false, isProfile = false }) {
+	const isPublicPage = isHome || isProfile
 	const user = useSelector(storeState => storeState.userModule.user)
 	const navigate = useNavigate()
 
@@ -26,7 +27,7 @@ export function AppHeader({ isHome = false }) {
 				<NavLink to="/" className="logo">
 					<AppLogo />
 				</NavLink>
-				<NavLink to="/board" className={isHome ? 'home-workspace-link' : undefined}>{isHome ? 'Workspace' : 'Boards'}</NavLink>
+				<NavLink to="/board" className={isPublicPage ? 'home-workspace-link' : undefined}>{isPublicPage ? 'Workspace' : 'Boards'}</NavLink>
 				{isHome && <a href="#features" className="home-features-link">How it works</a>}
 
 				{!user && <NavLink to="/auth/login" className="login-link">Login</NavLink>}
@@ -34,9 +35,9 @@ export function AppHeader({ isHome = false }) {
 					<div className="user-info">
 						<Link to={`/user/${user._id}`}>
 							{user.imgUrl && <img src={user.imgUrl} alt="" />}
-							{user.fullname}
+							<span>{user.fullname}</span>
 						</Link>
-						{!isHome && <span className="score">{user.score?.toLocaleString()}</span>}
+						{!isPublicPage && <span className="score">{user.score?.toLocaleString()}</span>}
 						<button onClick={onLogout}>logout</button>
 					</div>
 				)}
@@ -48,4 +49,5 @@ export function AppHeader({ isHome = false }) {
 
 AppHeader.propTypes = {
 	isHome: PropTypes.bool,
+	isProfile: PropTypes.bool,
 }

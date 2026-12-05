@@ -180,3 +180,45 @@
         padding-inline: 10px;
     }
 }
+
+.profile-layout {
+    .app-header nav {
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        padding-block: 12px;
+    }
+
+    .app-header .user-info {
+        min-width: 0;
+        max-width: 100%;
+        gap: 12px;
+    }
+
+    .app-header .user-info a {
+        min-width: 0;
+    }
+
+    .app-header .user-info a span {
+        max-width: 200px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-layout .app-header .user-info {
+        justify-content: space-between;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    .profile-layout .app-header .user-info a {
+        flex: 1;
+    }
+
+    .profile-layout .app-header .user-info a span {
+        max-width: 100%;
+    }
+}

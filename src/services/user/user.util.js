@@ -30,3 +30,9 @@ export function prepareSignupCredentials(credentials) {
         imgUrl: credentials.imgUrl || '',
     }
 }
+
+export function getUserProfile(user) {
+    if (!user) return null
+    const { _id, fullname, username, imgUrl, isAdmin } = user
+    return { _id, fullname, username, imgUrl, isAdmin: !!isAdmin }
+}

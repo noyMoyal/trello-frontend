@@ -27,6 +27,11 @@
     }
 }
 
+.profile-layout {
+    min-height: 100dvh;
+    background: #f7f8fc;
+}
+
 .workspace-layout {
     --workspace-text: #cecfd2;
     --workspace-muted: #a9abaf;

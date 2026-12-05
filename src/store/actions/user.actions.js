@@ -1,8 +1,8 @@
 import { userService } from '../../services/user'
+import { getUserProfile } from '../../services/user/user.util'
 import { socketService } from '../../services/socket.service'
 import { store } from '../store'
 
-import { showErrorMsg } from '../../services/event-bus.service'
 import { LOADING_DONE, LOADING_START } from '../reducers/system.reducer'
 import { REMOVE_USER, SET_USER, SET_USERS, SET_WATCHED_USER } from '../reducers/user.reducer'
 
@@ -73,12 +73,18 @@ export async function logout() {
     }
 }
 
-export async function loadUser(userId) {
+export async function loadUser(userId, signal) {
+    store.dispatch({ type: SET_WATCHED_USER, user: null })
     try {
         const user = await userService.getById(userId)
-        store.dispatch({ type: SET_WATCHED_USER, user })
+        if (signal?.aborted) return
+        if (!user || user._id !== userId) throw new Error('User not found')
+        const profile = getUserProfile(user)
+        store.dispatch({ type: SET_WATCHED_USER, user: profile })
+        return profile
     } catch (err) {
-        showErrorMsg('Cannot load user')
-        console.log('Cannot load user', err)
+        if (signal?.aborted) return
+        console.log('Cannot load user', err.message)
+        throw err
     }
 }

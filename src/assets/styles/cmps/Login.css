@@ -1,0 +1,29 @@
+.login-page {
+    .auth-guest a {
+        color: #0c66e4;
+        font-weight: 500;
+    }
+
+    & form > input {
+        margin-bottom: 22px;
+    }
+
+    .auth-guest {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid #091e4214;
+        color: #626f86;
+        font-size: 12px;
+    }
+
+    .auth-guest a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        font-size: 13px;
+    }
+}

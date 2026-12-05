@@ -138,3 +138,19 @@
         background: #ae2e24;
     }
 }
+
+.auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+    background: #fff;
+    color: #172b4d;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    > * {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    > main {
+        min-height: 100dvh;
+    }
+}

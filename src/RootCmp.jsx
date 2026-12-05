@@ -11,7 +11,9 @@ import { AppHeader } from './cmps/AppHeader'
 import { AppFooter } from './cmps/AppFooter'
 import { WorkspaceHeader } from './cmps/workspace/WorkspaceHeader'
 import { UserMsg } from './cmps/UserMsg.jsx'
-import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
+import { LoginSignup } from './pages/LoginSignup.jsx'
+import { Login } from './pages/Login.jsx'
+import { Signup } from './pages/Signup.jsx'
 
 export function RootCmp() {
     const { pathname } = useLocation()

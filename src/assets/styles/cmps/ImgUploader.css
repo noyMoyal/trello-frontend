@@ -1,0 +1,13 @@
+.login-page {
+    .upload-preview {
+        margin-bottom: 24px;
+        color: #626f86;
+        font-size: 12px;
+    }
+
+    .upload-preview input {
+        display: block;
+        margin-top: 8px;
+        max-width: 100%;
+    }
+}

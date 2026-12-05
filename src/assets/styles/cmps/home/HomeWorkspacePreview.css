@@ -85,3 +85,9 @@
     font-size: 11px;
     line-height: 1.5;
 }
+
+.login-page {
+    .home-workspace-preview {
+        width: min(440px, 100%);
+    }
+}

@@ -11,6 +11,7 @@
 
 @import 'cmps/HomePage';
 @import 'cmps/home/HomeWorkspacePreview';
+@import 'cmps/home/HomeBoardPreview';
 @import 'cmps/UserDetails';
 @import 'cmps/LoginSignup';
 

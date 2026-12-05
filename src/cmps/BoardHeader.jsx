@@ -1,3 +1,5 @@
+import { getInitials, getMemberColor } from '../services/util.service'
+
 export function BoardHeader({ board, onToggleStar }) {
   return (
     <header className="board-header">
@@ -5,8 +7,12 @@ export function BoardHeader({ board, onToggleStar }) {
 
       <ul className="board-members">
         {board.members.map((member) => (
-          <li key={member._id} title={member.fullname}>
-            {member.fullname[0]}
+          <li
+            key={member._id}
+            title={member.fullname}
+            style={{ backgroundColor: getMemberColor(member._id) }}
+          >
+            {getInitials(member.fullname)}
           </li>
         ))}
       </ul>

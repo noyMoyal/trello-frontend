@@ -35,6 +35,8 @@
     color: #fff;
     font-size: 12px;
     font-weight: 600;
+    margin-right: -2px;
+    cursor: pointer;
   }
 
   & .btn-subtle {

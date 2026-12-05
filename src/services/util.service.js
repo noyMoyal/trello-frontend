@@ -51,3 +51,20 @@ export function loadFromStorage(key) {
     const data = localStorage.getItem(key)
     return (data) ? JSON.parse(data) : undefined
 }
+
+export function getInitials(fullname) {
+    return fullname
+        .split(' ')
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase()
+}
+
+export function getMemberColor(memberId) {
+    const colors = ['#de350b', '#00875a', '#172b4d', '#0052cc', '#5243aa', '#00a3bf']
+    let sum = 0
+    for (let i = 0; i < memberId.length; i++) {
+        sum += memberId.charCodeAt(i)
+    }
+    return colors[sum % colors.length]
+}

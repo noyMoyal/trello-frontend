@@ -101,9 +101,10 @@ export function BoardDetails() {
   }
 
   if (!board) return <div>Loading...</div>
+  const { backgroundColor } = board.style || {}
 
   return (
-    <section className="board-details">
+    <section className="board-details" style={{ backgroundColor }}>
       <BoardHeader board={board} onToggleStar={onToggleStar} />
       <section className="group-container">
         {board.groups.map((group) => (

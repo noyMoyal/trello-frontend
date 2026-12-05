@@ -2,8 +2,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   height: calc(100vh - 64px);
-  background-color: #a869c1;
-  background-image: linear-gradient(135deg, #8360c6, #e574bb);
+  background-color: #0c66e4;
 
   & .group-container {
     display: grid;

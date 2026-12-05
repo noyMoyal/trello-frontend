@@ -12,111 +12,49 @@
     color: var(--workspace-text);
   }
 
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: calc(100vh - 64px);
+  background-color: #0c66e4;
+
   & .group-container {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: var(--list-width);
+    grid-template-rows: 100%;
     gap: 12px;
+    padding: 12px 12px 72px;
     align-items: start;
     overflow-x: auto;
     font-size: 14px;
     line-height: 20px;
   }
 
-  & .group {
-    display: grid;
-    gap: 8px;
-    padding: 8px;
-    background-color: var(--list-bg);
-    border-radius: var(--radius-list);
-  }
-
-  & .group-container button {
-    margin: 0;
-    padding: 6px 12px 6px 8px;
-    border-radius: var(--radius-card);
-    background-color: transparent;
-    color: var(--clr-text-subtle);
-    text-align: start;
-    font: inherit;
-
-    &:hover {
-      background-color: var(--clr-hover);
-    }
-  }
-
-  & .task {
-    padding: 8px 12px;
-    background-color: var(--card-bg);
-    border-radius: var(--radius-card);
-    box-shadow: var(--card-shadow);
-
-    &:hover {
-      background-color: var(--card-hover-bg);
-    }
-
-    & .task-labels {
-      display: grid;
-      grid-auto-flow: column;
-      justify-content: start;
-      gap: 4px;
-      margin: 0 0 4px;
-      padding: 0;
-      list-style: none;
-    }
-
-    & .task-labels li {
-      width: 40px;
-      height: 8px;
-      border-radius: 4px;
-    }
-  }
-
-  & .add-task-form,
-  & .add-group-form {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    align-items: center;
-    gap: 4px;
-
-    & input,
-    & textarea {
-      grid-column: 1 / -1;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: var(--radius-card);
-      background-color: var(--card-bg);
-      color: inherit;
-      box-shadow: var(--card-shadow);
-      font: inherit;
-      resize: none;
-      field-sizing: content;
-      min-height: 56px;
-
-      &:focus {
-        outline: none;
-      }
-    }
+  & .add-form input,
+  & .add-form textarea {
+    color: inherit;
   }
 
   & .add-group-form {
     padding: 8px;
     background-color: var(--list-bg);
     border-radius: var(--radius-list);
-  }
-
-  & .group-container .btn-add {
-    padding: 6px 12px;
-    background-color: var(--clr-primary);
-    color: #fff;
-
-    &:hover {
-      background-color: var(--clr-primary-hover);
-    }
   }
 
   & h4,
   & p {
     margin: 0;
+  }
+
+  & .group-container > .btn-subtle {
+    padding: 12px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-weight: 500;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
   }
 }

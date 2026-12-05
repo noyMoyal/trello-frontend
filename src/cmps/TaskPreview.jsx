@@ -1,11 +1,36 @@
+import { useState } from 'react'
+import { Pencil, CreditCard, Trash2 } from 'lucide-react'
+
 export function TaskPreview({
   task,
   labels,
   members,
   onSelectTask,
   onRemoveTask,
+  onSaveTask,
 }) {
   const taskLabels = labels.filter((label) => task.labelIds?.includes(label.id))
+  const [menuPos, setMenuPos] = useState(null)
+  const [title, setTitle] = useState(task.title)
+
+  function onOpenMenu(ev) {
+    ev.stopPropagation()
+    const rect = ev.currentTarget.parentElement.getBoundingClientRect()
+    setMenuPos({ top: rect.top, left: rect.left, width: rect.width })
+    setTitle(task.title)
+  }
+
+  function onCloseMenu(ev) {
+    ev.stopPropagation()
+    setMenuPos(null)
+  }
+
+  function onSaveTitle(ev) {
+    ev.preventDefault()
+    if (!title) return
+    onSaveTask({ ...task, title })
+    setMenuPos(null)
+  }
 
   return (
     <article className="task" onClick={() => onSelectTask(task)}>
@@ -21,15 +46,47 @@ export function TaskPreview({
         </ul>
       )}
       <p>{task.title}</p>
-      <button
-        className="btn-remove-task"
-        onClick={(ev) => {
-          ev.stopPropagation()
-          onRemoveTask(task.id)
-        }}
-      >
-        x
+      <button className="btn-edit" onClick={onOpenMenu}>
+        <Pencil size={16} />
       </button>
+      {menuPos && (
+        <>
+          <div className="backdrop" onClick={onCloseMenu}></div>
+          <section
+            className="quick-edit"
+            style={{ top: menuPos.top, left: menuPos.left }}
+            onClick={(ev) => ev.stopPropagation()}
+          >
+            <form
+              className="add-form"
+              style={{ width: menuPos.width }}
+              onSubmit={onSaveTitle}
+            >
+              <textarea
+                autoFocus
+                value={title}
+                onChange={(ev) => setTitle(ev.target.value)}
+                onFocus={(ev) => ev.target.select()}
+              />
+              <button className="btn-primary">Save</button>
+            </form>
+
+            <section className="card-actions">
+              <button
+                onClick={() => {
+                  setMenuPos(null)
+                  onSelectTask(task)
+                }}
+              >
+                <CreditCard size={16} /> Open card
+              </button>
+              <button onClick={() => onRemoveTask(task.id)}>
+                <Trash2 size={16} /> Delete
+              </button>
+            </section>
+          </section>
+        </>
+      )}
     </article>
   )
 }

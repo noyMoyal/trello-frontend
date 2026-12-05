@@ -1,0 +1,86 @@
+.group {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-height: 100%;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--list-bg);
+  border-radius: var(--radius-list);
+  & .group-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  & .group-header h4 {
+    padding: 6px 8px 6px 12px;
+    font-weight: 600;
+  }
+
+  & .btn-menu {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  & .btn-menu.open {
+    background-color: #3b3d42;
+    color: #fff;
+  }
+  & .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+  }
+  & .list-actions {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: calc(100% - 32px);
+    z-index: 2;
+    display: grid;
+    width: 304px;
+    padding: 4px 0 8px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow:
+      0 8px 12px rgba(30, 31, 33, 0.15),
+      0 0 1px rgba(30, 31, 33, 0.31);
+  }
+
+  & .list-actions h2 {
+    margin: 0 8px 4px;
+    padding: 0 36px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 40px;
+    text-align: center;
+    color: var(--clr-text-subtle);
+  }
+
+  & .list-actions .btn-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  & .list-actions .btn-delete {
+    padding: 6px 12px;
+    border-radius: 0;
+    color: #292a2e;
+  }
+
+  & .task-list {
+    display: grid;
+    gap: 8px;
+    overflow-y: auto;
+    scrollbar-color: #8c8f97 var(--list-bg);
+  }
+}

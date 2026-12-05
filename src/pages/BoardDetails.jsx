@@ -6,6 +6,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { loadBoard, updateBoard } from '../store/actions/board.actions'
 import { makeId } from '../services/util.service'
 import { BoardGroup } from '../cmps/BoardGroup'
+import { BoardHeader } from '../cmps/BoardHeader'
 import { TaskEdit } from '../cmps/task/TaskEdit'
 
 export function BoardDetails() {
@@ -72,6 +73,14 @@ export function BoardDetails() {
     }
   }
 
+  async function onToggleStar() {
+    try {
+      await updateBoard({ ...board, isStarred: !board.isStarred })
+    } catch (err) {
+      showErrorMsg('Cannot star board')
+    }
+  }
+
   async function onSaveTask(updatedTask) {
     const updatedBoard = {
       ...board,
@@ -91,47 +100,51 @@ export function BoardDetails() {
     }
   }
 
-  return (
-    <section className="board-details">
-      {board && (
-        <div>
-          <h3>{board.title}</h3>
-          <section className="group-container">
-            {board.groups.map((group) => (
-              <BoardGroup
-                key={group.id}
-                group={group}
-                labels={board.labels}
-                members={board.members}
-                onAddTask={onAddTask}
-                onSelectTask={setSelectedTask}
-                onRemoveTask={onRemoveTask}
-                onRemoveGroup={onRemoveGroup}
-              />
-            ))}
-            {isAddingGroup ? (
-              <form className="add-group-form" onSubmit={onAddGroup}>
-                <input
-                  autoFocus
-                  value={groupTitle}
-                  onChange={(ev) => setGroupTitle(ev.target.value)}
-                  placeholder="Enter list name..."
-                />
-                <button className="btn-add">Add list</button>
-                <button type="button" onClick={() => setIsAddingGroup(false)}>
-                  x
-                </button>
-              </form>
-            ) : (
-              <button onClick={() => setIsAddingGroup(true)}>
-                + Add another list
-              </button>
-            )}
-          </section>
-        </div>
-      )}
+  if (!board) return <div>Loading...</div>
+  const { backgroundColor } = board.style || {}
 
-      {selectedTask && board && (
+  return (
+    <section className="board-details" style={{ backgroundColor }}>
+      <BoardHeader board={board} onToggleStar={onToggleStar} />
+      <section className="group-container">
+        {board.groups.map((group) => (
+          <BoardGroup
+            key={group.id}
+            group={group}
+            labels={board.labels}
+            members={board.members}
+            onAddTask={onAddTask}
+            onSelectTask={setSelectedTask}
+            onRemoveTask={onRemoveTask}
+            onSaveTask={onSaveTask}
+            onRemoveGroup={onRemoveGroup}
+          />
+        ))}
+        {isAddingGroup ? (
+          <form className="add-form add-group-form" onSubmit={onAddGroup}>
+            <input
+              autoFocus
+              value={groupTitle}
+              onChange={(ev) => setGroupTitle(ev.target.value)}
+              placeholder="Enter list name..."
+            />
+            <button className="btn-primary">Add list</button>
+            <button
+              type="button"
+              className="btn-subtle"
+              onClick={() => setIsAddingGroup(false)}
+            >
+              x
+            </button>
+          </form>
+        ) : (
+          <button className="btn-subtle" onClick={() => setIsAddingGroup(true)}>
+            + Add another list
+          </button>
+        )}
+      </section>
+
+      {selectedTask && (
         <TaskEdit
           task={selectedTask}
           board={board}

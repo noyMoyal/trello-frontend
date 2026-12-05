@@ -1,0 +1,70 @@
+.workspace-layout {
+    .board-collections-dialog form > p {
+        color: var(--workspace-muted);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 16px 0 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .board-collection-options {
+        display: grid;
+        gap: 4px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        max-height: 240px;
+        overflow-y: auto;
+    }
+
+    .board-collection-options legend {
+        margin-bottom: 12px;
+        color: var(--workspace-muted);
+        font-size: 12px;
+    }
+
+    .board-collection-options label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .board-collection-options label:hover {
+        background: var(--workspace-hover);
+    }
+
+    .board-collection-options label span {
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    .board-collection-options input {
+        width: 16px;
+        height: 16px;
+        min-height: 0;
+        margin: 0;
+        flex-shrink: 0;
+        accent-color: var(--workspace-blue);
+    }
+
+    .board-collection-options p {
+        margin: 0;
+        padding: 12px 0;
+        color: var(--workspace-muted);
+    }
+
+    .board-collection-create {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+    }
+
+    .board-collection-create input {
+        min-width: 0;
+        margin: 0;
+    }
+}

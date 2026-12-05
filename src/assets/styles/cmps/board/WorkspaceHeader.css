@@ -1,0 +1,63 @@
+.workspace-layout {
+    .workspace-app-header {
+        margin-bottom: 20px;
+        padding: 0 8px 16px;
+        border-bottom: 1px solid var(--workspace-divider);
+
+        & nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            flex-basis: 100%;
+            margin-bottom: 4px;
+        }
+
+        .workspace-guest {
+            color: var(--workspace-muted);
+            font-size: 12px;
+        }
+
+        .login-link {
+            margin-left: auto;
+            font-size: 12px;
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+
+        .login-link:hover {
+            background: var(--workspace-hover);
+        }
+
+        .user-info {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .user-info img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .user-info button {
+            padding: 6px 8px;
+            border-radius: 4px;
+            color: var(--workspace-text);
+            background: var(--workspace-hover);
+        }
+    }
+}

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import { useState, useEffect, useRef } from 'react'
+import { BoardDialog } from './BoardDialog'
 
 export function BoardRemove({ board, onRemoveBoard, onClose }) {
   const dialogRef = useRef(null)
@@ -31,7 +32,7 @@ export function BoardRemove({ board, onRemoveBoard, onClose }) {
   }
 
   return (
-    <dialog className="board-dialog" ref={dialogRef} aria-labelledby="board-remove-heading" aria-describedby="board-remove-description" onCancel={ev => {
+    <BoardDialog className="board-remove-dialog" dialogRef={dialogRef} aria-labelledby="board-remove-heading" aria-describedby="board-remove-description" onCancel={ev => {
       ev.preventDefault()
       if (!isSubmitting.current) onClose()
     }}>
@@ -47,7 +48,7 @@ export function BoardRemove({ board, onRemoveBoard, onClose }) {
           <button className="workspace-danger" disabled={isRemoving}>{isRemoving ? 'Deleting…' : 'Delete board'}</button>
         </footer>
       </form>
-    </dialog>
+    </BoardDialog>
   )
 }
 

@@ -20,6 +20,15 @@
 @import 'cmps/AppFooter';
 @import 'cmps/UserMsg';
 
+@import 'cmps/board/WorkspaceSidebar';
+@import 'cmps/board/WorkspaceHeader';
+@import 'cmps/board/WorkspaceThemeToggle';
+@import 'cmps/board/WorkspaceIcon';
+@import 'cmps/board/BoardDialog';
+@import 'cmps/board/BoardEdit';
+@import 'cmps/board/BoardCollections';
+@import 'cmps/board/BoardRemove';
+@import 'cmps/board/BoardSearch';
 @import 'cmps/board/BoardIndex';
 @import 'cmps/board/BoardList';
 @import 'cmps/board/BoardPreview';

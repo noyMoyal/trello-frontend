@@ -1,88 +1,26 @@
-@import "./WorkspaceSidebar.css";
-@import "./BoardEdit.css";
-@import "./BoardSearch.css";
+.workspace-layout {
+    .workspace-sidebar-edge {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 24px;
+        height: 100dvh;
+        z-index: 4;
+    }
+
+    @media (max-width: 760px) {
+        .workspace-sidebar-edge {
+            display: none;
+        }
+    }
+}
 
 .workspace-layout {
-    --workspace-text: #cecfd2;
-    --workspace-muted: #a9abaf;
-    --workspace-border: #4b4d51;
-    --workspace-blue: #669df1;
-    --workspace-background: #1f1f21;
-    --workspace-surface: #242528;
-    --workspace-hover: #303134;
-    --workspace-sidebar: #18191a;
-    --workspace-panel: #292a2e;
-    --workspace-tile: #292a2e;
-    --workspace-divider: #ffffff14;
-    --workspace-control-border: #7e8188;
-    --workspace-select-border: #62656c;
-    --workspace-selected: #303134;
-    --workspace-selected-text: #fff;
-    --workspace-button-bg: #669df1;
-    --workspace-button-text: #101214;
-    --workspace-button-hover: #8fb8f6;
-    --workspace-secondary-bg: #383a3e;
-    --workspace-secondary-hover: #45474c;
-    --workspace-danger-text: #f87168;
-    --workspace-focus: #8fb8f6;
-    --workspace-shadow: #0005;
-    --workspace-skeleton: #ffffff0b;
-    --workspace-skeleton-highlight: #ffffff12;
-    color-scheme: dark;
-    &[data-theme='light'] {
-        --workspace-text: #172b4d;
-        --workspace-muted: #626f86;
-        --workspace-border: #d0d4db;
-        --workspace-blue: #0c66e4;
-        --workspace-background: #fff;
-        --workspace-surface: #fff;
-        --workspace-sidebar: #f7f8f9;
-        --workspace-panel: #fff;
-        --workspace-tile: #f1f2f4;
-        --workspace-hover: #e9ebee;
-        --workspace-divider: #091e421f;
-        --workspace-control-border: #8590a2;
-        --workspace-select-border: #8590a2;
-        --workspace-selected: #dfe3e9;
-        --workspace-selected-text: #172b4d;
-        --workspace-button-bg: #0c66e4;
-        --workspace-button-text: #fff;
-        --workspace-button-hover: #0055cc;
-        --workspace-secondary-bg: #f1f2f4;
-        --workspace-secondary-hover: #dcdfe4;
-        --workspace-danger-text: #ae2e24;
-        --workspace-focus: #0c66e4;
-        --workspace-shadow: #091e4226;
-        --workspace-skeleton: #091e420a;
-        --workspace-skeleton-highlight: #091e4214;
-        color-scheme: light;
-    }
-
-    color: var(--workspace-text);
-    background: var(--workspace-background);
-    min-height: 100dvh;
-    grid-template-columns: 1fr;
-    font: 14px/20px ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    > * {
-        grid-column: 1;
-    }
-
-    > main {
-        min-width: 0;
-    }
-
-    .workspace-icon {
-        display: block;
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-    }
-
     .board-index {
         position: relative;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         min-height: 100dvh;
+
         & button, & input, & select {
             font: inherit;
         }
@@ -125,6 +63,7 @@
         padding: 0 56px;
         border-bottom: 1px solid var(--workspace-divider);
         background: var(--workspace-background);
+
         & h1 {
             font-size: 18px;
             line-height: 24px;
@@ -174,46 +113,6 @@
         background: var(--workspace-hover);
     }
 
-    .workspace-primary, .workspace-secondary, .workspace-danger {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        min-height: 36px;
-        border-radius: 4px;
-        font-size: 14px;
-        font-weight: 500;
-        border: 0;
-    }
-
-    .workspace-primary {
-        background: var(--workspace-button-bg);
-        color: var(--workspace-button-text);
-    }
-
-    .workspace-primary:hover {
-        background: var(--workspace-button-hover);
-    }
-
-    .workspace-secondary {
-        background: var(--workspace-secondary-bg);
-        color: var(--workspace-text);
-    }
-
-    .workspace-secondary:hover {
-        background: var(--workspace-secondary-hover);
-    }
-
-    .workspace-danger {
-        background: #c9372c;
-        color: #fff;
-    }
-
-    .workspace-danger:hover {
-        background: #ae2e24;
-    }
-
     .workspace-section {
         margin-top: 24px;
     }
@@ -222,6 +121,7 @@
         padding: 48px 20px;
         text-align: center;
         color: var(--workspace-muted);
+
         > .workspace-icon {
             width: 24px;
             height: 24px;

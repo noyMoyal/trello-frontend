@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import { getBoardBackgroundStyle } from '../../services/board/board.util'
 import { WorkspaceIcon } from './WorkspaceIcon'
+import { BoardDialog } from './BoardDialog'
 
 const BOARD_BACKGROUNDS = [
   { name: 'Light blue gradient', color: '#0c66e4', gradient: 'linear-gradient(135deg, #0c66e4, #6cc3e0)' },
@@ -80,9 +81,9 @@ export function BoardEdit({ board, anchor, onSaveBoard, onClose }) {
   }
 
   return (
-    <dialog
-      className={`board-dialog board-edit-dialog ${!isEdit ? 'board-create-dialog' : ''}`}
-      ref={dialogRef}
+    <BoardDialog
+      className={`board-edit-dialog ${!isEdit ? 'board-create-dialog' : ''}`}
+      dialogRef={dialogRef}
       aria-labelledby="board-edit-heading"
       onClick={onBackdropClick}
       onCancel={onCancel}
@@ -131,7 +132,7 @@ export function BoardEdit({ board, anchor, onSaveBoard, onClose }) {
           <button className="workspace-primary" disabled={isSaving || !title.trim()}>{isSaving ? 'Saving…' : isEdit ? 'Save changes' : 'Create'}</button>
         </footer>
       </form>
-    </dialog>
+    </BoardDialog>
   )
 }
 

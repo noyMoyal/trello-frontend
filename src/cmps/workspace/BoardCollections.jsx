@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import { normalizeCollections } from '../../services/board/board.util'
 import { WorkspaceIcon } from './WorkspaceIcon'
+import { BoardDialog } from './BoardDialog'
 
 export function BoardCollections({ board, collections, onSave, onClose }) {
   const [selected, setSelected] = useState(board.collections || [])
@@ -73,9 +74,9 @@ export function BoardCollections({ board, collections, onSave, onClose }) {
   }
 
   return (
-    <dialog
-      className="board-dialog board-collections-dialog"
-      ref={dialogRef}
+    <BoardDialog
+      className="board-collections-dialog"
+      dialogRef={dialogRef}
       aria-labelledby="board-collections-heading"
       onCancel={onCancel}
     >
@@ -128,7 +129,7 @@ export function BoardCollections({ board, collections, onSave, onClose }) {
           <button className="workspace-primary" disabled={isSaving}>{isSaving ? 'Saving…' : 'Save'}</button>
         </footer>
       </form>
-    </dialog>
+    </BoardDialog>
   )
 }
 

@@ -1,0 +1,9 @@
+.workspace-layout {
+    .board-remove-dialog form > p {
+        color: var(--workspace-muted);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 16px 0 24px;
+        overflow-wrap: anywhere;
+    }
+}

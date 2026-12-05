@@ -44,9 +44,16 @@
     background-color: rgba(0, 0, 0, 0.6);
   }
 
-  & .card-actions {
+  & .quick-edit {
     position: fixed;
     z-index: 2;
+    display: grid;
+    grid-auto-flow: column;
+    align-items: start;
+    gap: 8px;
+  }
+
+  & .card-actions {
     display: grid;
     justify-items: start;
     gap: 4px;

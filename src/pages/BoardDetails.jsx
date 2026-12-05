@@ -116,6 +116,7 @@ export function BoardDetails() {
             onAddTask={onAddTask}
             onSelectTask={setSelectedTask}
             onRemoveTask={onRemoveTask}
+            onSaveTask={onSaveTask}
             onRemoveGroup={onRemoveGroup}
           />
         ))}

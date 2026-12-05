@@ -9,6 +9,7 @@ export function BoardGroup({
   onAddTask,
   onSelectTask,
   onRemoveTask,
+  onSaveTask,
   onRemoveGroup,
 }) {
   const [isAddingTask, setIsAddingTask] = useState(false)
@@ -69,6 +70,7 @@ export function BoardGroup({
             members={members}
             onSelectTask={onSelectTask}
             onRemoveTask={onRemoveTask}
+            onSaveTask={onSaveTask}
           />
         ))}
       </section>

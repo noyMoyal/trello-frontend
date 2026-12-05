@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Ellipsis, X } from 'lucide-react'
 import { TaskPreview } from './TaskPreview'
 
 export function BoardGroup({
@@ -11,6 +12,7 @@ export function BoardGroup({
   onRemoveGroup,
 }) {
   const [isAddingTask, setIsAddingTask] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [taskTitle, setTaskTitle] = useState('')
 
   function onSubmitTask(ev) {
@@ -25,8 +27,39 @@ export function BoardGroup({
 
   return (
     <section className="group">
-      <h4>{group.title}</h4>
-      <button className="btn-subtle" onClick={() => onRemoveGroup(group.id)}>x</button>
+      <header className="group-header">
+        <h4>{group.title}</h4>
+        <button
+          className={`btn-subtle btn-menu ${isMenuOpen ? 'open' : ''}`}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          <Ellipsis size={16} />
+        </button>
+
+        {isMenuOpen && (
+          <>
+            <div
+              className="backdrop"
+              onClick={() => setIsMenuOpen(false)}
+            ></div>
+            <section className="list-actions">
+              <h2>List actions</h2>
+              <button
+                className="btn-subtle btn-close"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <X size={16} />
+              </button>
+              <button
+                className="btn-subtle btn-delete"
+                onClick={() => onRemoveGroup(group.id)}
+              >
+                Delete list
+              </button>
+            </section>
+          </>
+        )}
+      </header>
       <section className="task-list">
         {group.tasks.map((task) => (
           <TaskPreview
@@ -49,12 +82,18 @@ export function BoardGroup({
             placeholder="Enter a title or paste a link"
           />
           <button className="btn-primary">Add card</button>
-          <button type="button" className="btn-subtle" onClick={() => setIsAddingTask(false)}>
+          <button
+            type="button"
+            className="btn-subtle"
+            onClick={() => setIsAddingTask(false)}
+          >
             x
           </button>
         </form>
       ) : (
-        <button className="btn-subtle" onClick={() => setIsAddingTask(true)}>+ Add a card</button>
+        <button className="btn-subtle" onClick={() => setIsAddingTask(true)}>
+          + Add a card
+        </button>
       )}
     </section>
   )

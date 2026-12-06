@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux'
 import { showErrorMsg } from '../services/event-bus.service'
 import { loadBoard, updateBoard } from '../store/actions/board.actions'
 import { makeId } from '../services/util.service'
+import { getBoardBackgroundStyle } from '../services/board/board.util'
 import { BoardGroup } from '../cmps/BoardGroup'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { TaskEdit } from '../cmps/task/TaskEdit'
@@ -101,10 +102,9 @@ export function BoardDetails() {
   }
 
   if (!board) return <div>Loading...</div>
-  const { backgroundColor } = board.style || {}
 
   return (
-    <section className="board-details" style={{ backgroundColor }}>
+    <section className="board-details" style={getBoardBackgroundStyle(board.style)}>
       <BoardHeader board={board} onToggleStar={onToggleStar} />
       <section className="group-container">
         {board.groups.map((group) => (

@@ -41,7 +41,9 @@ export function TaskPreview({
               key={label.id}
               title={label.title}
               style={{ backgroundColor: label.color }}
-            ></li>
+            >
+              {label.title}
+            </li>
           ))}
         </ul>
       )}

@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { Pencil, CreditCard, Trash2 } from 'lucide-react'
-import { getTextColor } from '../services/util.service'
+import {
+  getTextColor,
+  getInitials,
+  getMemberColor,
+} from '../services/util.service'
 
 export function TaskPreview({
   task,
@@ -11,6 +15,9 @@ export function TaskPreview({
   onSaveTask,
 }) {
   const taskLabels = labels.filter((label) => task.labelIds?.includes(label.id))
+  const taskMembers = members.filter((member) =>
+    task.memberIds?.includes(member._id),
+  )
   const [menuPos, setMenuPos] = useState(null)
   const [title, setTitle] = useState(task.title)
 
@@ -52,6 +59,19 @@ export function TaskPreview({
         </ul>
       )}
       <p>{task.title}</p>
+      {taskMembers.length > 0 && (
+        <ul className="task-members">
+          {taskMembers.map((member) => (
+            <li
+              key={member._id}
+              title={member.fullname}
+              style={{ backgroundColor: getMemberColor(member._id) }}
+            >
+              {getInitials(member.fullname)}
+            </li>
+          ))}
+        </ul>
+      )}
       <button className="btn-edit" onClick={onOpenMenu}>
         <Pencil size={16} />
       </button>

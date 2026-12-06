@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Pencil, CreditCard, Trash2 } from 'lucide-react'
+import { getTextColor } from '../services/util.service'
 
 export function TaskPreview({
   task,
@@ -40,7 +41,10 @@ export function TaskPreview({
             <li
               key={label.id}
               title={label.title}
-              style={{ backgroundColor: label.color }}
+              style={{
+                backgroundColor: label.color,
+                color: getTextColor(label.color),
+              }}
             >
               {label.title}
             </li>

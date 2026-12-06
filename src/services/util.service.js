@@ -68,3 +68,11 @@ export function getMemberColor(memberId) {
     }
     return colors[sum % colors.length]
 }
+
+export function getTextColor(bgColor) {
+    const red = parseInt(bgColor.slice(1, 3), 16)
+    const green = parseInt(bgColor.slice(3, 5), 16)
+    const blue = parseInt(bgColor.slice(5, 7), 16)
+    const brightness = (red * 299 + green * 587 + blue * 114) / 1000
+    return brightness > 128 ? '#172b4d' : '#fff'
+}

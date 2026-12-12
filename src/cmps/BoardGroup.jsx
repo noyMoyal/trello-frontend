@@ -1,18 +1,18 @@
 import { useState } from 'react'
-import { Ellipsis, X } from 'lucide-react'
+import { Check, Ellipsis, X } from 'lucide-react'
 import { TaskPreview } from './TaskPreview'
 
 const listColors = [
-  '#baf3db',
-  '#f8e6a0',
-  '#fedec8',
-  '#ffd5d2',
-  '#dfd8fd',
-  '#cce0ff',
-  '#c6edfb',
-  '#d3f1a7',
-  '#fdd0ec',
-  '#dcdfe4',
+  { swatch: '#4bce97', bg: '#baf3db' },
+  { swatch: '#eed12b', bg: '#f8e6a0' },
+  { swatch: '#fca700', bg: '#fedec8' },
+  { swatch: '#f87168', bg: '#ffd5d2' },
+  { swatch: '#c97cf4', bg: '#dfd8fd' },
+  { swatch: '#669df1', bg: '#cce0ff' },
+  { swatch: '#6cc3e0', bg: '#c6edfb' },
+  { swatch: '#94c748', bg: '#d3f1a7' },
+  { swatch: '#e774bb', bg: '#fdd0ec' },
+  { swatch: '#8c8f97', bg: '#dcdfe4' },
 ]
 
 export function BoardGroup({
@@ -76,23 +76,25 @@ export function BoardGroup({
               </button>
               <h3>Change list color</h3>
               <ul className="list-colors">
-                {listColors.map((color) => (
-                  <li key={color}>
+                {listColors.map(({ swatch, bg }) => (
+                  <li key={bg}>
                     <button
-                      className={
-                        color === group.style?.backgroundColor ? 'selected' : ''
-                      }
-                      style={{ backgroundColor: color }}
-                      onClick={() => onChangeGroupColor(group.id, color)}
-                    />
+                      style={{ backgroundColor: swatch }}
+                      onClick={() => onChangeGroupColor(group.id, bg)}
+                    >
+                      {bg === group.style?.backgroundColor && (
+                        <Check size={16} />
+                      )}
+                    </button>
                   </li>
                 ))}
               </ul>
               <button
                 className="btn-subtle btn-remove-color"
+                disabled={!group.style?.backgroundColor}
                 onClick={() => onChangeGroupColor(group.id, null)}
               >
-                Remove color
+                <X size={16} /> Remove color
               </button>
             </section>
           </>

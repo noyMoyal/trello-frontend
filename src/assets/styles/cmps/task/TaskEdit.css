@@ -461,6 +461,10 @@
         padding: 18px;
     }
 
+    .task-edit-cover {
+        margin: -18px -18px 20px;
+    }
+
     .task-edit-overlay {
         padding: 16px 8px;
     }
@@ -507,9 +511,9 @@
 }
 
 .task-edit-cover {
-    height: 100px;
-    margin-bottom: 20px;
-    border-radius: 6px;
+    height: 116px;
+    margin: -24px -24px 20px;
+    border-radius: 8px 8px 0 0;
 }
 
 .task-edit:has(.task-edit-cover) .task-edit-close {
@@ -518,13 +522,4 @@
 
 .task-edit:has(.task-edit-cover) .task-edit-header {
     padding-right: 0;
-}
-
-/* Cover on task preview */
-
-.task .task-preview-cover {
-    height: 36px;
-    width: 100%;
-    border-radius: 6px 6px 0 0;
-    margin-bottom: 8px;
 }

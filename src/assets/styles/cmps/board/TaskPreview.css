@@ -9,6 +9,12 @@
     background-color: var(--card-hover-bg);
   }
 
+  & .task-preview-cover {
+    height: 36px;
+    margin: -8px -12px 8px;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+
   & .task-labels {
     display: flex;
     flex-wrap: wrap;

@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Pencil, CreditCard, Trash2 } from 'lucide-react'
 import {
@@ -18,6 +19,7 @@ export function TaskPreview({
   const taskMembers = members.filter((member) =>
     task.memberIds?.includes(member._id),
   )
+
   const [menuPos, setMenuPos] = useState(null)
   const [title, setTitle] = useState(task.title)
 
@@ -42,6 +44,14 @@ export function TaskPreview({
 
   return (
     <article className="task" onClick={() => onSelectTask(task)}>
+
+      {task.coverColor && (
+        <div
+          className="task-preview-cover"
+          style={{ backgroundColor: task.coverColor }}
+        />
+      )}
+
       {taskLabels.length > 0 && (
         <ul className="task-labels">
           {taskLabels.map((label) => (
@@ -58,7 +68,9 @@ export function TaskPreview({
           ))}
         </ul>
       )}
+
       <p>{task.title}</p>
+
       {taskMembers.length > 0 && (
         <ul className="task-members">
           {taskMembers.map((member) => (
@@ -72,12 +84,15 @@ export function TaskPreview({
           ))}
         </ul>
       )}
+
       <button className="btn-edit" onClick={onOpenMenu}>
         <Pencil size={16} />
       </button>
+
       {menuPos && (
         <>
           <div className="backdrop" onClick={onCloseMenu}></div>
+
           <section
             className="quick-edit"
             style={{ top: menuPos.top, left: menuPos.left }}
@@ -94,6 +109,7 @@ export function TaskPreview({
                 onChange={(ev) => setTitle(ev.target.value)}
                 onFocus={(ev) => ev.target.select()}
               />
+
               <button className="btn-primary">Save</button>
             </form>
 
@@ -106,6 +122,7 @@ export function TaskPreview({
               >
                 <CreditCard size={16} /> Open card
               </button>
+
               <button onClick={() => onRemoveTask(task.id)}>
                 <Trash2 size={16} /> Delete
               </button>

@@ -3,8 +3,21 @@ import { useState } from 'react'
 import {
     Users, Tag, CalendarDays, CheckSquare,
     Paperclip, AlignLeft, Activity, X, CreditCard,
-    Trash2, ExternalLink
+    Trash2, ExternalLink, Image
 } from 'lucide-react'
+
+const coverColors = [
+    '#4bce97',
+    '#f5cd47',
+    '#fea362',
+    '#f87168',
+    '#9f8fef',
+    '#579dff',
+    '#6cc3e0',
+    '#94c748',
+    '#e774bb',
+    '#8590a2'
+]
 
 export function TaskEdit({ task, board, onSave, onClose }) {
     const [editedTask, setEditedTask] = useState({ ...task })
@@ -13,6 +26,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
     const [isDatesOpen, setIsDatesOpen] = useState(false)
     const [isChecklistOpen, setIsChecklistOpen] = useState(false)
     const [isAttachmentsOpen, setIsAttachmentsOpen] = useState(false)
+    const [isCoverOpen, setIsCoverOpen] = useState(false)
     const [newTodoTitles, setNewTodoTitles] = useState({})
     const [newAttachment, setNewAttachment] = useState({
         title: '',
@@ -23,6 +37,13 @@ export function TaskEdit({ task, board, onSave, onClose }) {
     function handleChange({ target }) {
         const { name, value } = target
         setEditedTask(prev => ({ ...prev, [name]: value }))
+    }
+
+    function setCoverColor(color) {
+        setEditedTask(prev => ({
+            ...prev,
+            coverColor: color
+        }))
     }
 
     function toggleMember(memberId) {
@@ -64,6 +85,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
             ...prev,
             checklists: [...(prev.checklists || []), checklist]
         }))
+
         setIsChecklistOpen(false)
     }
 
@@ -159,6 +181,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
 
         try {
             parsedUrl = new URL(url)
+
             if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
                 throw new Error('Invalid protocol')
             }
@@ -217,6 +240,16 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                 </button>
 
                 <form onSubmit={handleSubmit}>
+
+                    {editedTask.coverColor && (
+                        <div
+                            className="task-edit-cover"
+                            style={{
+                                backgroundColor: editedTask.coverColor
+                            }}
+                        />
+                    )}
+
                     <header className="task-edit-header">
                         <CreditCard size={24} />
                         <input
@@ -234,6 +267,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {editedTask.memberIds?.length > 0 && (
                                 <div className="task-edit-labels">
                                     <h4>Members</h4>
+
                                     <div className="task-label-list">
                                         {(board?.members || [])
                                             .filter(member =>
@@ -260,6 +294,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {editedTask.labelIds?.length > 0 && (
                                 <div className="task-edit-labels">
                                     <h4>Labels</h4>
+
                                     <div className="task-label-list">
                                         {(board?.labels || [])
                                             .filter(label =>
@@ -283,6 +318,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {editedTask.dueDate && (
                                 <div className="task-edit-labels">
                                     <h4>Due date</h4>
+
                                     <span className="task-due-date">
                                         <CalendarDays size={16} />
                                         {editedTask.dueDate}
@@ -303,15 +339,24 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             />
 
                             <div className="task-edit-actions">
-                                <button type="submit">Save</button>
-                                <button type="button" onClick={onClose}>
+                                <button type="submit">
+                                    Save
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={onClose}
+                                >
                                     Cancel
                                 </button>
                             </div>
 
                             {(editedTask.checklists || []).map(checklist => {
                                 const todos = checklist.todos || []
-                                const doneCount = todos.filter(todo => todo.isDone).length
+                                const doneCount = todos.filter(
+                                    todo => todo.isDone
+                                ).length
+
                                 const progress = todos.length
                                     ? Math.round(doneCount / todos.length * 100)
                                     : 0
@@ -349,7 +394,11 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                         </div>
 
                                         <p>{progress}% completed</p>
-                                        <progress value={progress} max="100" />
+
+                                        <progress
+                                            value={progress}
+                                            max="100"
+                                        />
 
                                         {todos.map(todo => (
                                             <div
@@ -360,7 +409,10 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                     type="checkbox"
                                                     checked={todo.isDone}
                                                     onChange={() =>
-                                                        toggleTodo(checklist.id, todo.id)
+                                                        toggleTodo(
+                                                            checklist.id,
+                                                            todo.id
+                                                        )
                                                     }
                                                 />
 
@@ -377,7 +429,10 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                 <button
                                                     type="button"
                                                     onClick={() =>
-                                                        removeTodo(checklist.id, todo.id)
+                                                        removeTodo(
+                                                            checklist.id,
+                                                            todo.id
+                                                        )
                                                     }
                                                     title="Delete item"
                                                     aria-label="Delete item"
@@ -471,6 +526,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {isMembersOpen && (
                                 <div className="task-label-picker">
                                     <h4>Members</h4>
+
                                     {(board?.members || []).map(member => (
                                         <label
                                             key={member._id}
@@ -484,6 +540,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                     toggleMember(member._id)
                                                 }
                                             />
+
                                             <span className="task-member-name">
                                                 {member.fullname}
                                             </span>
@@ -503,6 +560,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {isLabelsOpen && (
                                 <div className="task-label-picker">
                                     <h4>Labels</h4>
+
                                     {(board?.labels || []).map(label => (
                                         <label
                                             key={label.id}
@@ -516,6 +574,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                     toggleLabel(label.id)
                                                 }
                                             />
+
                                             <span
                                                 style={{
                                                     backgroundColor: label.color
@@ -539,6 +598,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {isDatesOpen && (
                                 <div className="task-label-picker">
                                     <h4>Due date</h4>
+
                                     <input
                                         type="date"
                                         name="dueDate"
@@ -546,6 +606,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                         onChange={handleChange}
                                         className="task-date-input"
                                     />
+
                                     <button
                                         type="button"
                                         onClick={removeDueDate}
@@ -566,6 +627,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                             {isChecklistOpen && (
                                 <div className="task-label-picker">
                                     <h4>Add checklist</h4>
+
                                     <button
                                         type="button"
                                         onClick={addChecklist}
@@ -608,6 +670,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                 ...prev,
                                                 url: ev.target.value
                                             }))
+
                                             setAttachmentError('')
                                         }}
                                     />
@@ -618,8 +681,53 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                         </p>
                                     )}
 
-                                    <button type="button" onClick={addAttachment}>
+                                    <button
+                                        type="button"
+                                        onClick={addAttachment}
+                                    >
                                         Add link
+                                    </button>
+                                </div>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={() => setIsCoverOpen(prev => !prev)}
+                            >
+                                <Image size={16} />
+                                Cover
+                            </button>
+
+                            {isCoverOpen && (
+                                <div className="task-label-picker">
+                                    <h4>Colors</h4>
+
+                                    <div className="task-cover-colors">
+                                        {coverColors.map(color => (
+                                            <button
+                                                key={color}
+                                                type="button"
+                                                title={color}
+                                                aria-label={`Select cover ${color}`}
+                                                aria-pressed={editedTask.coverColor === color}
+                                                className={
+                                                    editedTask.coverColor === color
+                                                        ? 'selected'
+                                                        : ''
+                                                }
+                                                style={{
+                                                    backgroundColor: color
+                                                }}
+                                                onClick={() => setCoverColor(color)}
+                                            />
+                                        ))}
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setCoverColor(null)}
+                                    >
+                                        Remove cover
                                     </button>
                                 </div>
                             )}
@@ -630,6 +738,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
         </div>
     )
 }
+
 
 
 

@@ -77,6 +77,20 @@ export function BoardDetails() {
     }
   }
 
+  async function onChangeGroupColor(groupId, color) {
+    const groups = board.groups.map((group) =>
+      group.id === groupId
+        ? { ...group, style: { ...group.style, backgroundColor: color } }
+        : group,
+    )
+
+    try {
+      await updateBoard({ ...board, groups })
+    } catch (err) {
+      showErrorMsg('Cannot change list color')
+    }
+  }
+
   async function onToggleStar() {
     try {
       await updateBoard({ ...board, isStarred: !board.isStarred })
@@ -106,7 +120,10 @@ export function BoardDetails() {
   if (!board) return <div>Loading...</div>
 
   return (
-    <section className="board-details" style={getBoardBackgroundStyle(board.style)}>
+    <section
+      className="board-details"
+      style={getBoardBackgroundStyle(board.style)}
+    >
       <BoardHeader board={board} onToggleStar={onToggleStar} />
       <section className="group-container">
         {board.groups.map((group) => (
@@ -120,6 +137,7 @@ export function BoardDetails() {
             onRemoveTask={onRemoveTask}
             onSaveTask={onSaveTask}
             onRemoveGroup={onRemoveGroup}
+            onChangeGroupColor={onChangeGroupColor}
           />
         ))}
         {isAddingGroup ? (

@@ -42,7 +42,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
     function setCoverColor(color) {
         setEditedTask(prev => ({
             ...prev,
-            coverColor: color
+            style: { ...prev.style, backgroundColor: color }
         }))
     }
 
@@ -241,11 +241,11 @@ export function TaskEdit({ task, board, onSave, onClose }) {
 
                 <form onSubmit={handleSubmit}>
 
-                    {editedTask.coverColor && (
+                    {editedTask.style?.backgroundColor && (
                         <div
                             className="task-edit-cover"
                             style={{
-                                backgroundColor: editedTask.coverColor
+                                backgroundColor: editedTask.style?.backgroundColor
                             }}
                         />
                     )}
@@ -709,9 +709,9 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                 type="button"
                                                 title={color}
                                                 aria-label={`Select cover ${color}`}
-                                                aria-pressed={editedTask.coverColor === color}
+                                                aria-pressed={editedTask.style?.backgroundColor === color}
                                                 className={
-                                                    editedTask.coverColor === color
+                                                    editedTask.style?.backgroundColor === color
                                                         ? 'selected'
                                                         : ''
                                                 }

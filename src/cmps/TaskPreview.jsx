@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { Pencil, CreditCard, Trash2 } from 'lucide-react'
 import {
@@ -44,11 +43,10 @@ export function TaskPreview({
 
   return (
     <article className="task" onClick={() => onSelectTask(task)}>
-
-      {task.coverColor && (
+      {task.style?.backgroundColor && (
         <div
           className="task-preview-cover"
-          style={{ backgroundColor: task.coverColor }}
+          style={{ backgroundColor: task.style?.backgroundColor }}
         />
       )}
 

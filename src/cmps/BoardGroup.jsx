@@ -68,7 +68,7 @@ export function BoardGroup({
             task={task}
             labels={labels}
             members={members}
-            onSelectTask={onSelectTask}
+            onSelectTask={(task) => onSelectTask(group.id, task.id)}
             onRemoveTask={onRemoveTask}
             onSaveTask={onSaveTask}
           />

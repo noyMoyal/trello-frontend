@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Outlet, useNavigate, useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showErrorMsg } from '../services/event-bus.service'
@@ -8,18 +8,21 @@ import { makeId } from '../services/util.service'
 import { getBoardBackgroundStyle } from '../services/board/board.util'
 import { BoardGroup } from '../cmps/BoardGroup'
 import { BoardHeader } from '../cmps/BoardHeader'
-import { TaskEdit } from '../cmps/task/TaskEdit'
 
 export function BoardDetails() {
   const { boardId } = useParams()
   const board = useSelector((storeState) => storeState.boardModule.board)
-  const [selectedTask, setSelectedTask] = useState(null)
+  const navigate = useNavigate()
   const [isAddingGroup, setIsAddingGroup] = useState(false)
   const [groupTitle, setGroupTitle] = useState('')
 
   useEffect(() => {
     loadBoard(boardId)
   }, [boardId])
+
+  function onSelectTask(groupId, taskId) {
+    navigate(`group/${groupId}/task/${taskId}`)
+  }
 
   async function onAddTask(groupId, title) {
     const task = { id: makeId(), title }
@@ -95,7 +98,6 @@ export function BoardDetails() {
 
     try {
       await updateBoard(updatedBoard)
-      setSelectedTask(null)
     } catch (err) {
       showErrorMsg('Cannot save card')
     }
@@ -114,7 +116,7 @@ export function BoardDetails() {
             labels={board.labels}
             members={board.members}
             onAddTask={onAddTask}
-            onSelectTask={setSelectedTask}
+            onSelectTask={onSelectTask}
             onRemoveTask={onRemoveTask}
             onSaveTask={onSaveTask}
             onRemoveGroup={onRemoveGroup}
@@ -144,14 +146,7 @@ export function BoardDetails() {
         )}
       </section>
 
-      {selectedTask && (
-        <TaskEdit
-          task={selectedTask}
-          board={board}
-          onSave={onSaveTask}
-          onClose={() => setSelectedTask(null)}
-        />
-      )}
+      <Outlet />
     </section>
   )
 }

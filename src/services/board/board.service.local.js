@@ -1,5 +1,5 @@
 import { storageService } from '../async-storage.service'
-import { loadFromStorage, saveToStorage } from '../util.service'
+import { loadFromStorage, makeId, saveToStorage } from '../util.service'
 import { userService } from '../user'
 import { filterBoards, normalizeBoard, prepareBoardForSave } from './board.util'
 
@@ -12,6 +12,7 @@ export const boardService = {
   getById,
   save,
   remove,
+  updateTask,
 }
 
 async function query(filterBy = { txt: '' }) {
@@ -59,6 +60,38 @@ async function save(board) {
   }
   return savedBoard
 }
+
+async function updateTask(boardId, groupId, task, activityTitle) {
+  const board = await getById(boardId)
+  const group = board.groups.find((group) => group.id === groupId)
+  const idx = group.tasks.findIndex((currTask) => currTask.id === task.id)
+  group.tasks[idx] = task
+
+  const activity = _createActivity(activityTitle, task, group)
+  board.activities = [...(board.activities || []), activity]
+
+  await storageService.put(STORAGE_KEY, board)
+  return [task, activity]
+}
+
+function _createActivity(txt, task, group) {
+  const loggedinUser = userService.getLoggedinUser() || {
+    _id: 'guest', fullname: 'Guest', imgUrl: '',
+  }
+  return {
+    id: makeId(),
+    txt,
+    createdAt: Date.now(),
+    byMember: {
+      _id: loggedinUser._id,
+      fullname: loggedinUser.fullname,
+      imgUrl: loggedinUser.imgUrl,
+    },
+    group: { id: group.id, title: group.title },
+    task: { id: task.id, title: task.title },
+  }
+}
+
 function _createBoards() {
   var boards = loadFromStorage(STORAGE_KEY)
   if (boards) return

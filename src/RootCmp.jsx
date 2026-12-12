@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { BoardIndex } from './pages/BoardIndex.jsx'
 
 import { BoardDetails } from './pages/BoardDetails'
+import { TaskDetails } from './pages/TaskDetails'
 import { UserDetails } from './pages/UserDetails'
 
 import { AppHeader } from './cmps/AppHeader'
@@ -59,7 +60,9 @@ export function RootCmp() {
                 <Routes>
                     <Route path="" element={<HomePage />} />
                     <Route path="board" element={<BoardIndex theme={theme} onToggleTheme={onToggleTheme} />} />
-                    <Route path="board/:boardId" element={<BoardDetails />} />
+                    <Route path="board/:boardId" element={<BoardDetails />}>
+                        <Route path="group/:groupId/task/:taskId" element={<TaskDetails />} />
+                    </Route>
                     <Route path="user/:id" element={<UserDetails />} />
                     <Route path="auth" element={<LoginSignup />}>
                         <Route path="login" element={<Login />} />

@@ -6,6 +6,7 @@ import {
   SET_BOARDS,
   SET_BOARD,
   UPDATE_BOARD,
+  UPDATE_TASK,
 } from '../reducers/board.reducer'
 
 export async function loadBoards(filterBy) {
@@ -60,6 +61,22 @@ export async function updateBoard(board) {
   }
 }
 
+export async function updateTask(boardId, groupId, task, activityTitle) {
+  try {
+    const [savedTask, activity] = await boardService.updateTask(
+      boardId,
+      groupId,
+      task,
+      activityTitle,
+    )
+    store.dispatch(getCmdUpdateTask(groupId, savedTask, activity))
+    return savedTask
+  } catch (err) {
+    console.log('Cannot update task', err)
+    throw err
+  }
+}
+
 // Command Creators:
 function getCmdSetBoards(boards) {
   return {
@@ -89,5 +106,14 @@ function getCmdUpdateBoard(board) {
   return {
     type: UPDATE_BOARD,
     board,
+  }
+}
+
+function getCmdUpdateTask(groupId, task, activity) {
+  return {
+    type: UPDATE_TASK,
+    groupId,
+    task,
+    activity,
   }
 }

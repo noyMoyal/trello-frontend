@@ -3,6 +3,7 @@ export const SET_BOARD = 'SET_BOARD'
 export const REMOVE_BOARD = 'REMOVE_BOARD'
 export const ADD_BOARD = 'ADD_BOARD'
 export const UPDATE_BOARD = 'UPDATE_BOARD'
+export const UPDATE_TASK = 'UPDATE_TASK'
 
 const initialState = {
   boards: [],
@@ -34,6 +35,19 @@ export function boardReducer(state = initialState, action) {
         board._id === action.board._id ? action.board : board,
       )
       newState = { ...state, boards, board: action.board }
+      break
+    case UPDATE_TASK:
+      const board = { ...state.board }
+      board.groups = state.board.groups.map((group) => {
+        if (group.id !== action.groupId) return group
+        const updatedGroup = { ...group }
+        updatedGroup.tasks = group.tasks.map((task) =>
+          task.id !== action.task.id ? task : action.task,
+        )
+        return updatedGroup
+      })
+      board.activities = [...(board.activities || []), action.activity]
+      newState = { ...state, board }
       break
 
     default:

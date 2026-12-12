@@ -28,7 +28,6 @@ export function WorkspaceHeader({ theme, onToggleTheme }) {
                     <AppLogo isDark={theme === 'dark'} />
                 </Link>
                 {!user && <>
-                    <span className="workspace-guest">Guest</span>
                     <Link to="/auth/login" className="login-link">Login</Link>
                 </>}
                 {user && (

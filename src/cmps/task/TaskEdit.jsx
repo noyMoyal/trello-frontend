@@ -6,6 +6,8 @@ import {
     Trash2, ExternalLink, Image
 } from 'lucide-react'
 
+import { getMemberColor, getInitials } from '../../services/util.service'
+
 const coverColors = [
     '#4bce97',
     '#f5cd47',
@@ -33,6 +35,10 @@ export function TaskEdit({ task, board, onSave, onClose }) {
         url: ''
     })
     const [attachmentError, setAttachmentError] = useState('')
+
+    const taskActivities = (board?.activities || [])
+        .filter(activity => activity?.task?.id === task.id)
+        .sort((a, b) => b.createdAt - a.createdAt)
 
     function handleChange({ target }) {
         const { name, value } = target
@@ -278,13 +284,11 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                     key={member._id}
                                                     className="task-member-avatar"
                                                     title={member.fullname}
+                                                    style={{
+                                                        backgroundColor: getMemberColor(member._id)
+                                                    }}
                                                 >
-                                                    {member.fullname
-                                                        ?.split(' ')
-                                                        .filter(Boolean)
-                                                        .map(word => word[0])
-                                                        .join('')
-                                                        .toUpperCase()}
+                                                    {getInitials(member.fullname)}
                                                 </span>
                                             ))}
                                     </div>
@@ -507,9 +511,54 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                 Activity
                             </h3>
 
-                            <p className="task-edit-activity">
-                                No activity yet
-                            </p>
+                            <div className="task-edit-activity">
+                                {taskActivities.length === 0 ? (
+                                    <p>No activity yet</p>
+                                ) : (
+                                    taskActivities.map(activity => (
+                                        <div
+                                            key={activity.id}
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '10px',
+                                                marginBottom: '16px'
+                                            }}
+                                        >
+                                            <span
+                                                className="task-member-avatar"
+                                                style={{
+                                                    backgroundColor: getMemberColor(
+                                                        activity.byMember?._id || 'guest'
+                                                    ),
+                                                    flexShrink: 0
+                                                }}
+                                            >
+                                                {getInitials(
+                                                    activity.byMember?.fullname || 'Guest'
+                                                )}
+                                            </span>
+
+                                            <div>
+                                                <strong>
+                                                    {activity.byMember?.fullname || 'Guest'}
+                                                </strong>
+                                                {' '}{activity.txt}
+
+                                                <div
+                                                    style={{
+                                                        fontSize: '12px',
+                                                        color: '#626f86'
+                                                    }}
+                                                >
+                                                    {new Date(activity.createdAt)
+                                                        .toLocaleString('en-GB')}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
                         </main>
 
                         <aside className="task-edit-sidebar">

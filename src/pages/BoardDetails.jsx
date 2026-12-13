@@ -15,6 +15,7 @@ export function BoardDetails() {
   const navigate = useNavigate()
   const [isAddingGroup, setIsAddingGroup] = useState(false)
   const [groupTitle, setGroupTitle] = useState('')
+  const [filterBy, setFilterBy] = useState({ txt: '', memberId: '' })
 
   useEffect(() => {
     loadBoard(boardId)
@@ -22,6 +23,15 @@ export function BoardDetails() {
 
   function onSelectTask(groupId, taskId) {
     navigate(`group/${groupId}/task/${taskId}`)
+  }
+
+  function getTasksToShow(tasks) {
+    const regExp = new RegExp(filterBy.txt, 'i')
+    return tasks.filter(
+      (task) =>
+        regExp.test(task.title) &&
+        (!filterBy.memberId || task.memberIds?.includes(filterBy.memberId)),
+    )
   }
 
   async function onAddTask(groupId, title) {
@@ -124,12 +134,17 @@ export function BoardDetails() {
       className="board-details"
       style={getBoardBackgroundStyle(board.style)}
     >
-      <BoardHeader board={board} onToggleStar={onToggleStar} />
+      <BoardHeader
+        board={board}
+        onToggleStar={onToggleStar}
+        filterBy={filterBy}
+        setFilterBy={setFilterBy}
+      />
       <section className="group-container">
         {board.groups.map((group) => (
           <BoardGroup
             key={group.id}
-            group={group}
+            group={{ ...group, tasks: getTasksToShow(group.tasks) }}
             labels={board.labels}
             members={board.members}
             onAddTask={onAddTask}

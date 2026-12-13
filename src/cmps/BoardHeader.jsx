@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { X } from 'lucide-react'
+import { ListFilter, X } from 'lucide-react'
 import { getInitials, getMemberColor } from '../services/util.service'
 
-export function BoardHeader({ board, onToggleStar }) {
+export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
   const [isMembersOpen, setIsMembersOpen] = useState(false)
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   return (
     <header className="board-header">
       <h1>{board.title}</h1>
-
       <ul className="board-members">
         {board.members.slice(0, 3).map((member) => (
           <li
@@ -56,6 +56,44 @@ export function BoardHeader({ board, onToggleStar }) {
                 </li>
               ))}
             </ul>
+          </section>
+        </>
+      )}
+
+      <button
+        className={`btn-subtle btn-filter ${filterBy.txt ? 'active' : ''}`}
+        onClick={() => setIsFilterOpen(!isFilterOpen)}
+      >
+        <ListFilter size={16} />
+      </button>
+
+      {isFilterOpen && (
+        <>
+          <div
+            className="backdrop"
+            onClick={() => setIsFilterOpen(false)}
+          ></div>
+          <section className="members-popover filter-popover">
+            <h2>Filter</h2>
+            <button
+              className="btn-subtle btn-close"
+              onClick={() => setIsFilterOpen(false)}
+            >
+              <X size={16} />
+            </button>
+            <label>
+              Keyword
+              <input
+                type="text"
+                name="txt"
+                autoFocus
+                value={filterBy.txt}
+                placeholder="Enter a keyword..."
+                onChange={(ev) =>
+                  setFilterBy({ ...filterBy, txt: ev.target.value })
+                }
+              />
+            </label>
           </section>
         </>
       )}

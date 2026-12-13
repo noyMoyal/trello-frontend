@@ -1,7 +1,7 @@
 .board-header {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto auto auto;
+  grid-template-columns: 1fr auto auto auto auto;
   align-items: center;
   gap: 4px;
   height: 56px;
@@ -16,6 +16,29 @@
     font-weight: 600;
     line-height: 32px;
     color: #fff;
+  }
+  & .btn-filter.active {
+    background-color: #dcdfe4;
+    color: #172b4d;
+  }
+
+  & .filter-popover label {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #44546f;
+  }
+
+  & .filter-popover input {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #8c8f97;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #172b4d;
   }
 
   & .board-members {

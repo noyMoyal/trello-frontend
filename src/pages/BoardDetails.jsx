@@ -15,7 +15,7 @@ export function BoardDetails() {
   const navigate = useNavigate()
   const [isAddingGroup, setIsAddingGroup] = useState(false)
   const [groupTitle, setGroupTitle] = useState('')
-  const [filterBy, setFilterBy] = useState({ txt: '', memberId: '' })
+  const [filterBy, setFilterBy] = useState({ txt: '', memberIds: [] })
 
   useEffect(() => {
     loadBoard(boardId)
@@ -30,7 +30,8 @@ export function BoardDetails() {
     return tasks.filter(
       (task) =>
         regExp.test(task.title) &&
-        (!filterBy.memberId || task.memberIds?.includes(filterBy.memberId)),
+        (!filterBy.memberIds.length ||
+          task.memberIds?.some((id) => filterBy.memberIds.includes(id))),
     )
   }
 

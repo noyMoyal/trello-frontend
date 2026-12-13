@@ -6,6 +6,13 @@ export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
   const [isMembersOpen, setIsMembersOpen] = useState(false)
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
+  function onToggleMember(memberId) {
+    const memberIds = filterBy.memberIds.includes(memberId)
+      ? filterBy.memberIds.filter((id) => id !== memberId)
+      : [...filterBy.memberIds, memberId]
+    setFilterBy({ ...filterBy, memberIds })
+  }
+
   return (
     <header className="board-header">
       <h1>{board.title}</h1>
@@ -61,7 +68,9 @@ export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
       )}
 
       <button
-        className={`btn-subtle btn-filter ${filterBy.txt ? 'active' : ''}`}
+        className={`btn-subtle btn-filter ${
+          filterBy.txt || filterBy.memberIds.length ? 'active' : ''
+        }`}
         onClick={() => setIsFilterOpen(!isFilterOpen)}
       >
         <ListFilter size={16} />
@@ -94,6 +103,28 @@ export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
                 }
               />
             </label>
+
+            <h3>Members</h3>
+            <ul className="filter-members">
+              {board.members.map((member) => (
+                <li key={member._id}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={filterBy.memberIds.includes(member._id)}
+                      onChange={() => onToggleMember(member._id)}
+                    />
+                    <span
+                      className="member-avatar"
+                      style={{ backgroundColor: getMemberColor(member._id) }}
+                    >
+                      {getInitials(member.fullname)}
+                    </span>
+                    {member.fullname}
+                  </label>
+                </li>
+              ))}
+            </ul>
           </section>
         </>
       )}

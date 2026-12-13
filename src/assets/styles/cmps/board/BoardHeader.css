@@ -17,6 +17,12 @@
     line-height: 32px;
     color: #fff;
   }
+  & .btn-filter {
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+
   & .btn-filter.active {
     background-color: #dcdfe4;
     color: #172b4d;
@@ -39,6 +45,30 @@
     font-size: 14px;
     font-weight: 400;
     color: #172b4d;
+  }
+
+  & .filter-popover h3 {
+    margin: 16px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #44546f;
+  }
+
+  & .filter-members label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #172b4d;
+    cursor: pointer;
+  }
+
+  & .filter-members input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
   }
 
   & .board-members {

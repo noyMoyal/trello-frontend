@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pencil, CreditCard, Trash2 } from 'lucide-react'
+import { Pencil, CreditCard, Trash2,SquareCheckBig, Clock } from 'lucide-react'
 import {
   getTextColor,
   getInitials,
@@ -18,7 +18,8 @@ export function TaskPreview({
   const taskMembers = members.filter((member) =>
     task.memberIds?.includes(member._id),
   )
-
+  const todos = task.checklists?.flatMap((checklist) => checklist.todos) || []
+  const doneCount = todos.filter((todo) => todo.isDone).length
   const [menuPos, setMenuPos] = useState(null)
   const [title, setTitle] = useState(task.title)
 
@@ -68,7 +69,24 @@ export function TaskPreview({
       )}
 
       <p>{task.title}</p>
-
+      {task.description && (
+        <p className="task-description">{task.description}</p>
+      )}
+      <ul className="task-badges">
+        {task.dueDate && (
+          <li>
+            <Clock size={14} />
+            {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+          </li>
+        )}
+   
+        {todos.length > 0 && (
+          <li>
+            <SquareCheckBig size={14} />
+            {doneCount}/{todos.length}
+          </li>
+        )}
+      </ul>
       {taskMembers.length > 0 && (
         <ul className="task-members">
           {taskMembers.map((member) => (

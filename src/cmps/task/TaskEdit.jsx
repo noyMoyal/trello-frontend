@@ -288,7 +288,7 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                         backgroundColor: getMemberColor(member._id)
                                                     }}
                                                 >
-                                                    {getInitials(member.fullname)}
+                                                 {member.imgUrl ? <img src={member.imgUrl} alt="" /> : getInitials(member.fullname)}
                                                 </span>
                                             ))}
                                     </div>
@@ -534,8 +534,10 @@ export function TaskEdit({ task, board, onSave, onClose }) {
                                                     flexShrink: 0
                                                 }}
                                             >
-                                                {getInitials(
-                                                    activity.byMember?.fullname || 'Guest'
+                                                {activity.byMember?.imgUrl ? (
+                                                    <img src={activity.byMember.imgUrl} alt="" />
+                                                ) : (
+                                                    getInitials(activity.byMember?.fullname || 'Guest')
                                                 )}
                                             </span>
 

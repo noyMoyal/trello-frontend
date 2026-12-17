@@ -55,6 +55,13 @@
     font-weight: 600;
   }
 
+    & .task-members img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
   & .task-badges {
     display: flex;
     flex-wrap: wrap;

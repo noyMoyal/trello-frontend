@@ -95,7 +95,7 @@ export function TaskPreview({
               title={member.fullname}
               style={{ backgroundColor: getMemberColor(member._id) }}
             >
-              {getInitials(member.fullname)}
+              {member.imgUrl ? <img src={member.imgUrl} alt="" /> : getInitials(member.fullname)}
             </li>
           ))}
         </ul>

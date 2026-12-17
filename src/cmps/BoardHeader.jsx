@@ -23,7 +23,7 @@ export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
             title={member.fullname}
             style={{ backgroundColor: getMemberColor(member._id) }}
           >
-            {getInitials(member.fullname)}
+                        {member.imgUrl ? <img src={member.imgUrl} alt="" /> : getInitials(member.fullname)}
           </li>
         ))}
         {board.members.length > 3 && (
@@ -57,7 +57,7 @@ export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
                     className="member-avatar"
                     style={{ backgroundColor: getMemberColor(member._id) }}
                   >
-                    {getInitials(member.fullname)}
+                 {member.imgUrl ? <img src={member.imgUrl} alt="" /> : getInitials(member.fullname)}
                   </span>
                   {member.fullname}
                 </li>
@@ -118,7 +118,7 @@ export function BoardHeader({ board, onToggleStar, filterBy, setFilterBy }) {
                       className="member-avatar"
                       style={{ backgroundColor: getMemberColor(member._id) }}
                     >
-                      {getInitials(member.fullname)}
+                      {member.imgUrl ? <img src={member.imgUrl} alt="" /> : getInitials(member.fullname)}
                     </span>
                     {member.fullname}
                   </label>

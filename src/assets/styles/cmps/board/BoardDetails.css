@@ -15,7 +15,9 @@
   display: grid;
   grid-template-rows: auto 1fr;
   height: calc(100vh - 53px);
-  background-color: #0c66e4;
+    background-color: #0c66e4;
+  background-size: cover;
+  background-position: center;
 
   & .group-container {
     display: grid;

@@ -1,7 +1,7 @@
 .board-header {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto auto auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
   align-items: center;
   gap: 4px;
   height: 56px;
@@ -16,7 +16,11 @@
     font-weight: 600;
     line-height: 32px;
     color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+
   & .btn-filter {
     display: grid;
     place-items: center;
@@ -194,5 +198,11 @@
     color: #fff;
     font-size: 12px;
     font-weight: 600;
+  }
+}
+
+@media (max-width: 624px) {
+  .board-header .btn-share {
+    display: none;
   }
 }

@@ -82,4 +82,11 @@
     flex-basis: auto;
     margin-bottom: 0;
   }
+
+  & .user-info {
+    width: auto;
+    margin-inline-start: auto;
+  }
 }
+
+

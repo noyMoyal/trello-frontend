@@ -27,12 +27,21 @@ export function BoardDetails() {
 
   function getTasksToShow(tasks) {
     const regExp = new RegExp(filterBy.txt, 'i')
-    return tasks.filter(
-      (task) =>
-        regExp.test(task.title) &&
-        (!filterBy.memberIds.length ||
-          task.memberIds?.some((id) => filterBy.memberIds.includes(id))),
-    )
+    return tasks.filter((task) => {
+      const labelTitles = board.labels
+        .filter((label) => task.labelIds?.includes(label.id))
+        .map((label) => label.title)
+
+      const isTxtMatch =
+        regExp.test(task.title) ||
+        labelTitles.some((title) => regExp.test(title))
+
+      const isMemberMatch =
+        !filterBy.memberIds.length ||
+        task.memberIds?.some((id) => filterBy.memberIds.includes(id))
+
+      return isTxtMatch && isMemberMatch
+    })
   }
 
   async function onAddTask(groupId, title) {
